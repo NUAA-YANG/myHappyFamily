@@ -1,0 +1,51 @@
+<view class="page">
+    <view class="stat-hero">
+        <text class="stat-title">菜品统计</text>
+        <text class="stat-desc">按点菜数量统计，从高到低排序</text>
+    </view>
+
+    <view class="quick-row">
+        <view
+            wx:for="{{quickOptions}}"
+            wx:key="key"
+            class="quick-chip {{activeQuick === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="applyQuick"
+        >{{item.label}}</view>
+    </view>
+
+    <view class="query-card">
+        <view class="mode-row">
+            <view class="mode-chip {{mode === 'day' ? 'active' : ''}}" data-mode="day" bindtap="switchMode">指定日期</view>
+            <view class="mode-chip {{mode === 'range' ? 'active' : ''}}" data-mode="range" bindtap="switchMode">日期范围</view>
+        </view>
+        <view wx:if="{{mode === 'day'}}" class="date-row">
+            <text class="field-label">日期</text>
+            <input class="date-input" placeholder="YYYY-MM-DD" value="{{dayDate}}" bindinput="onDayInput" maxlength="10" />
+        </view>
+        <view wx:else class="date-row">
+            <text class="field-label">开始</text>
+            <input class="date-input" placeholder="YYYY-MM-DD" value="{{startDate}}" bindinput="onStartInput" maxlength="10" />
+            <text class="field-label">结束</text>
+            <input class="date-input" placeholder="YYYY-MM-DD" value="{{endDate}}" bindinput="onEndInput" maxlength="10" />
+        </view>
+        <button class="primary-btn query-btn" disabled="{{loading}}" bindtap="runQuery">
+            {{loading ? '统计中…' : '查询'}}
+        </button>
+        <view wx:if="{{errorMsg}}" class="error-hint">{{errorMsg}}</view>
+    </view>
+
+    <view class="result-card">
+        <view class="result-head">
+            <text class="result-title">{{rangeLabel}}</text>
+            <text class="result-meta">{{statOrderCount}} 单 · {{statTotalCount}} 份</text>
+        </view>
+        <view wx:if="{{statLines.length === 0}}" class="empty-hint">该时间段暂无点菜记录</view>
+        <view wx:for="{{statLines}}" wx:key="dishId" class="stat-row">
+            <text class="rank">{{index + 1}}</text>
+            <text class="stat-name">{{item.name}}</text>
+            <text class="stat-unit">{{item.unit}}</text>
+            <text class="stat-qty">×{{item.quantity}}</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,151 @@
+<view class="page">
+    <!-- 加载态 -->
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载点单记录…</text>
+    </view>
+    <!-- 错误态 -->
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else class="history-wrap">
+        <view class="history-hero">
+            <text class="hero-title">{{filterDate ? filterDate + ' 的点单' : '历史点单'}}</text>
+            <text class="hero-desc">{{filterDate ? '当天的点单记录，备注可修改，也可以留句话' : '回味每一次的家常菜，也可以给这一单留句话'}}</text>
+        </view>
+
+        <view wx:if="{{orderList.length === 0}}" class="empty-box">
+            <text class="empty-icon">📋</text>
+            <text class="empty-text">还没有点单记录</text>
+            <text class="empty-sub">去点菜页下第一单吧</text>
+        </view>
+
+        <view wx:for="{{orderList}}" wx:key="id" class="order-card">
+            <view class="order-head">
+                <view class="order-head-main">
+                    <text class="order-name">{{item.customerName || '家人'}}</text>
+                    <text class="order-time">{{item.timeText}}</text>
+                </view>
+                <text class="order-total">¥{{item.total}}</text>
+            </view>
+
+            <view class="note-row">
+                <text class="note-text">{{item.note ? '备注：' + item.note : '备注：暂无'}}</text>
+                <text class="note-edit" data-id="{{item.id}}" data-name="{{item.customerName || '家人'}}" data-time="{{item.timeText}}" data-note="{{item.note}}" bindtap="openNote">修改</text>
+            </view>
+
+            <view class="dish-list">
+                <view wx:for="{{item.items}}" wx:for-item="d" wx:key="dishId" class="dish-line">
+                    <text class="dish-line-name">{{d.name}}</text>
+                    <text class="dish-line-qty">×{{d.quantity}}</text>
+                    <text class="dish-line-amt">¥{{d.amount}}</text>
+                </view>
+            </view>
+
+            <!-- 该订单的评论列表 -->
+            <view wx:if="{{commentMap[item.id] && commentMap[item.id].length > 0}}" class="comment-block">
+                <view class="comment-block-title">评论（{{commentMap[item.id].length}}）</view>
+                <view wx:for="{{commentMap[item.id]}}" wx:for-item="c" wx:key="id" class="comment-item">
+                    <view class="comment-meta">
+                        <text class="comment-author">{{c.name || '家人'}}</text>
+                        <text class="comment-time">{{c.timeText || ''}}</text>
+                    </view>
+                    <text class="comment-text">{{c.content}}</text>
+                    <view wx:if="{{c.images.length > 0}}" class="comment-images">
+                        <image
+                            wx:for="{{c.images}}"
+                            wx:for-item="img"
+                            wx:key="*this"
+                            class="comment-img"
+                            src="{{img}}"
+                            mode="aspectFill"
+                            data-src="{{img}}"
+                            bindtap="previewCommentImage"
+                        ></image>
+                    </view>
+                </view>
+            </view>
+
+            <view class="order-foot">
+                <view class="comment-btn" data-id="{{item.id}}" data-name="{{item.customerName || '家人'}}" data-time="{{item.timeText}}" bindtap="openComment">
+                    <text class="comment-btn-icon">✎</text>
+                    <text>{{commentMap[item.id] && commentMap[item.id].length > 0 ? '再评论' : '写评论'}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 评论弹层：文字必填 + 图片最多 3 张 -->
+    <view wx:if="{{showComment}}" class="mask" bindtap="closeComment"></view>
+    <view wx:if="{{showComment}}" class="comment-sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">写评论</text>
+            <view class="sheet-close" bindtap="closeComment">×</view>
+        </view>
+        <view wx:if="{{commentOrderLabel}}" class="sheet-subtitle">订单：{{commentOrderLabel}}</view>
+
+        <scroll-view scroll-y class="comment-scroll">
+            <view class="form-block">
+                <text class="form-label">评论人（选填）</text>
+                <input class="form-input" placeholder="不填默认为家人" value="{{commentName}}" bindinput="onNameInput" maxlength="20" />
+            </view>
+            <view class="form-block">
+                <text class="form-label">评论内容 <text class="required">*</text></text>
+                <textarea class="form-textarea" placeholder="说说这一单的感受吧" value="{{commentText}}" bindinput="onTextInput" maxlength="500"></textarea>
+            </view>
+            <view class="form-block">
+                <view class="image-head">
+                    <text class="form-label">添加图片（选填，最多 3 张）</text>
+                    <text class="image-count">{{commentImages.length}}/3</text>
+                </view>
+                <view class="image-grid">
+                    <view wx:for="{{commentImages}}" wx:key="*this" class="image-cell">
+                        <image class="image-thumb" src="{{item}}" mode="aspectFill" data-src="{{item}}" bindtap="previewCommentImage"></image>
+                        <view class="image-remove" data-index="{{index}}" bindtap="removeImage">×</view>
+                    </view>
+                    <view wx:if="{{commentImages.length < 3}}" class="image-add" bindtap="chooseImages">
+                        <text class="image-add-plus">+</text>
+                        <text class="image-add-text">添加</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+
+        <view class="sheet-footer">
+            <button class="primary-btn sheet-submit" disabled="{{submitting}}" bindtap="submitComment">
+                {{submitting ? '提交中…' : '提交评论'}}
+            </button>
+        </view>
+    </view>
+
+    <!-- 备注修改弹层 -->
+    <view wx:if="{{showNote}}" class="mask" bindtap="closeNote"></view>
+    <view wx:if="{{showNote}}" class="comment-sheet note-sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">修改备注</text>
+            <view class="sheet-close" bindtap="closeNote">×</view>
+        </view>
+        <view wx:if="{{noteOrderLabel}}" class="sheet-subtitle">订单：{{noteOrderLabel}}</view>
+        <view class="note-form">
+            <textarea class="form-textarea" placeholder="填写这一单的备注" value="{{noteText}}" bindinput="onNoteInput" maxlength="200"></textarea>
+        </view>
+        <view class="sheet-footer">
+            <button class="primary-btn sheet-submit" disabled="{{noteSaving}}" bindtap="saveNote">
+                {{noteSaving ? '保存中…' : '保存备注'}}
+            </button>
+        </view>
+    </view>
+
+    <!-- 评论大图预览 -->
+    <view wx:if="{{previewImage}}" class="preview-mask" bindtap="closePreview">
+        <image class="preview-image" src="{{previewImage}}" mode="widthFix"></image>
+    </view>
+
+    <!-- 通用提示：5 秒自动关闭，点遮罩提前关闭 -->
+    <view wx:if="{{showTip}}" class="tip-mask" bindtap="closeTip"></view>
+    <view wx:if="{{showTip}}" class="tip-card {{tipKind === 'success' ? 'tip-success' : 'tip-warn'}}">
+        <view class="tip-icon">{{tipKind === 'success' ? '✓' : '!'}}</view>
+        <text class="tip-text">{{tipText}}</text>
+    </view>
+</view>

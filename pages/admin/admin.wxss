@@ -1,0 +1,127 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 48rpx 32rpx;
+    background: #fdf6f0;
+}
+
+.admin-hero {
+    display: flex;
+    margin-bottom: 40rpx;
+    flex-direction: column;
+}
+
+.admin-title {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #7a2318;
+}
+
+.admin-subtitle {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #a06a58;
+}
+
+.menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+}
+
+.menu-card {
+    display: flex;
+    align-items: center;
+    padding: 32rpx 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    box-shadow: 0 6rpx 20rpx rgba(122, 35, 24, 0.07);
+}
+
+.menu-icon {
+    display: flex;
+    width: 84rpx;
+    height: 84rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.menu-icon.cat {
+    background: #fdeee7;
+    color: #c0392b;
+}
+
+.menu-icon.dish {
+    background: #fbe9e7;
+    color: #a93226;
+}
+
+.menu-icon.order {
+    background: #fbeee2;
+    color: #b9770e;
+}
+
+.menu-icon.stat {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.menu-icon.feedback {
+    background: #eef3fb;
+    color: #2f5b9e;
+}
+
+.order-card {
+    position: relative;
+}
+
+.unread-badge {
+    position: absolute;
+    top: 16rpx;
+    right: 68rpx;
+    z-index: 2;
+    min-width: 36rpx;
+    height: 36rpx;
+    padding: 0 9rpx;
+    border-radius: 18rpx;
+    background: #e74c3c;
+    color: #ffffff;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    text-align: center;
+    box-shadow: 0 4rpx 12rpx rgba(231, 76, 60, 0.32);
+}
+
+.menu-body {
+    display: flex;
+    flex: 1;
+    margin-left: 24rpx;
+    flex-direction: column;
+}
+
+.menu-title {
+    font-size: 31rpx;
+    font-weight: 700;
+    color: #2b1a12;
+}
+
+.menu-desc {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #8a7166;
+}
+
+.menu-arrow {
+    margin-left: 12rpx;
+    color: #c0392b;
+    font-size: 44rpx;
+}
+
+.home-btn {
+    margin-top: 60rpx;
+    width: 100%;
+}

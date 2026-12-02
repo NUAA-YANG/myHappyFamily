@@ -1,0 +1,194 @@
+<view class="page">
+    <!-- 加载态 -->
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载菜品…</text>
+    </view>
+    <!-- 错误态 -->
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else class="order-layout">
+        <!-- 顶部栏：标题 + 历史点单入口 -->
+        <view class="top-bar">
+            <text class="top-bar-title">今天想吃点什么</text>
+            <view class="history-entry" bindtap="goHistory" aria-label="历史点单">
+                <image class="history-icon" src="{{historyIcon}}" mode="aspectFit"></image>
+                <text class="history-label">历史点单</text>
+            </view>
+        </view>
+
+        <!-- 顶部搜索：按菜品名称模糊搜索，留空点搜索则显示全部 -->
+        <view class="search-bar">
+            <view class="search-box">
+                <view class="search-glass"></view>
+                <input
+                    class="search-input"
+                    type="text"
+                    placeholder="搜索菜品名称"
+                    value="{{searchKeyword}}"
+                    bindinput="onSearchInput"
+                    bindconfirm="doSearch"
+                    confirm-type="search"
+                />
+                <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearSearch">×</view>
+            </view>
+            <view class="search-btn" bindtap="doSearch">搜索</view>
+        </view>
+
+        <!-- 左侧分类：固定，随右侧菜品滚动自动高亮 -->
+        <view class="cat-panel">
+            <view id="cat-0" class="cat-item {{activeCatId === 0 ? 'active' : ''}}" data-id="0" bindtap="selectCategory">全部</view>
+            <view
+                wx:for="{{categories}}"
+                wx:key="id"
+                id="cat-{{item.id}}"
+                class="cat-item {{item.id === activeCatId ? 'active' : ''}}"
+                data-id="{{item.id}}"
+                bindtap="selectCategory"
+            >{{item.name}}</view>
+        </view>
+
+        <!-- 右侧菜品：随整页滚动，触摸位移驱动左侧分类联动 -->
+        <view class="dish-panel" style="min-height: {{panelMinHeight}}px;" bindtouchstart="onDishTouchStart" bindtouchmove="onDishTouchMove" bindtouchend="onDishTouchEnd">
+            <view id="list-top" class="list-top-anchor"></view>
+            <view wx:if="{{groupedDishes.length === 0}}" class="empty-hint">{{searchActive ? '没有找到相关菜品' : '暂无菜品'}}</view>
+            <view wx:for="{{groupedDishes}}" wx:key="id" wx:for-item="group" id="group-{{group.id}}" class="dish-group">
+                <view class="cat-heading">{{group.name}}</view>
+                <view wx:for="{{group.dishes}}" wx:for-item="item" wx:key="id" class="dish-card">
+                    <view class="dish-card-main" data-id="{{item.id}}" bindtap="openDishModal">
+                        <image
+                            wx:if="{{item.imageUrl}}"
+                            class="dish-img"
+                            src="{{item.imageUrl}}"
+                            mode="aspectFill"
+                            data-id="{{item.id}}"
+                            catchtap="openDishModal"
+                        ></image>
+                        <view wx:else class="dish-img dish-img-ph" data-id="{{item.id}}" catchtap="openDishModal">🥘</view>
+                        <view class="dish-info">
+                            <text class="dish-name">{{item.name}}</text>
+                            <text class="dish-desc" wx:if="{{item.materials}}">材料：{{item.materials}}</text>
+                            <text class="dish-price">¥{{item.price}} / {{item.unit}}</text>
+                        </view>
+                    </view>
+                    <view class="stepper">
+                        <view class="step-btn minus" data-id="{{item.id}}" bindtap="decrease">−</view>
+                        <text class="step-num">{{item.quantity}}</text>
+                        <view class="step-btn plus" data-id="{{item.id}}" bindtap="increase">+</view>
+                    </view>
+                </view>
+            </view>
+            <view class="list-bottom-space"></view>
+        </view>
+
+        <!-- 底部购物车条：fixed 固定在视口底部，不随页面滚动 -->
+        <view class="cart-bar">
+            <view class="cart-summary" bindtap="toggleCartDetail">
+                <view class="cart-icon-wrap">
+                    <text class="cart-icon">🛒</text>
+                    <view wx:if="{{totalCount > 0}}" class="cart-badge">{{totalCount}}</view>
+                </view>
+                <view class="cart-meta">
+                    <text class="cart-total">¥{{totalPrice}}</text>
+                    <text class="cart-count">{{totalCount > 0 ? '共 ' + totalCount + ' 份' : '还未选菜'}}</text>
+                </view>
+            </view>
+            <button class="primary-btn submit-btn" disabled="{{totalCount === 0 || submitting}}" bindtap="openSubmit">提交订单</button>
+        </view>
+    </view>
+
+    <!-- 购物车详情弹层 -->
+    <view wx:if="{{showCartDetail}}" class="mask" bindtap="closeCartDetail"></view>
+    <view wx:if="{{showCartDetail}}" class="cart-detail">
+        <view class="sheet-title">已选菜品</view>
+        <scroll-view scroll-y class="cart-lines-scroll">
+            <view wx:if="{{cartLines.length === 0}}" class="empty-hint">还未选择菜品</view>
+            <view wx:for="{{cartLines}}" wx:key="id" class="cart-line">
+                <text class="line-name">{{item.name}}</text>
+                <view class="line-stepper">
+                    <view class="line-step-btn minus" data-id="{{item.id}}" bindtap="decrease">−</view>
+                    <text class="line-step-num">{{item.quantity}}</text>
+                    <view class="line-step-btn plus" data-id="{{item.id}}" bindtap="increase">+</view>
+                </view>
+                <text class="line-amt">¥{{item.amount}}</text>
+                <view class="line-remove" aria-label="移除菜品" data-id="{{item.id}}" bindtap="removeLine">
+                    <view class="icon-trash"></view>
+                </view>
+            </view>
+            <view class="cart-note-block">
+                <text class="block-label">备注信息</text>
+                <textarea class="cart-note" placeholder="选填，如：不要辣" value="{{note}}" bindinput="onNoteInput" maxlength="200" auto-height></textarea>
+            </view>
+        </scroll-view>
+    </view>
+
+    <!-- 提交弹层 -->
+    <view wx:if="{{showSubmit}}" class="mask" bindtap="closeSubmit"></view>
+    <view wx:if="{{showSubmit}}" class="submit-sheet">
+        <view class="sheet-title">提交订单</view>
+        <view class="form-row">
+            <text class="form-label">点餐人</text>
+            <input class="form-input" placeholder="请输入你的姓名" value="{{customerName}}" bindinput="onNameInput" maxlength="20" />
+        </view>
+        <view class="form-row">
+            <text class="form-label">备注</text>
+            <input class="form-input" placeholder="选填，如：不要辣" value="{{note}}" bindinput="onNoteInput" maxlength="100" />
+        </view>
+        <view class="submit-summary">共 {{totalCount}} 份，合计 ¥{{totalPrice}}</view>
+        <button class="primary-btn sheet-submit" disabled="{{submitting}}" bindtap="confirmSubmit">
+            {{submitting ? '提交中…' : '确认提交'}}
+        </button>
+    </view>
+
+    <!-- 菜品详情悬浮窗：点击菜品图片弹出，展示大图与完整信息 -->
+    <view wx:if="{{showDishModal}}" class="mask" bindtap="closeDishModal"></view>
+    <view wx:if="{{showDishModal}}" class="dish-modal" style="height: {{modalHeight}}px;">
+        <view class="modal-close" bindtap="closeDishModal">×</view>
+        <view class="modal-scroll">
+            <view class="modal-image-wrap" bindtouchstart="onModalImgTouchStart" bindtouchend="onModalImgTouchEnd">
+                <image wx:if="{{modalCurrentImage}}" class="modal-image" src="{{modalCurrentImage}}" mode="widthFix"></image>
+                <view wx:else class="modal-image modal-image-ph">🥘</view>
+            </view>
+            <view wx:if="{{modalImages.length > 1}}" class="modal-dots">
+                <view
+                    wx:for="{{modalImages}}"
+                    wx:key="*this"
+                    class="modal-dot {{index === modalImageIndex ? 'active' : ''}}"
+                ></view>
+            </view>
+            <view class="modal-body">
+                <text class="modal-name">{{modalDish.name}}</text>
+                <text class="modal-price">¥{{modalDish.price}} / {{modalDish.unit}}</text>
+                <view wx:if="{{modalDish.materials}}" class="modal-section">
+                    <text class="modal-label">所需材料</text>
+                    <text class="modal-text">{{modalDish.materials}}</text>
+                </view>
+                <view wx:if="{{modalDish.description}}" class="modal-section">
+                    <text class="modal-label">菜品描述</text>
+                    <text class="modal-text">{{modalDish.description}}</text>
+                </view>
+                <view wx:if="{{!modalDish.materials && !modalDish.description}}" class="modal-empty">暂无更多介绍</view>
+            </view>
+        </view>
+        <view class="modal-footer">
+            <view class="modal-stepper">
+                <view class="step-btn minus" data-id="{{modalDish.id}}" bindtap="decrease">−</view>
+                <text class="step-num">{{modalDish.quantity}}</text>
+                <view class="step-btn plus" data-id="{{modalDish.id}}" bindtap="increase">+</view>
+            </view>
+            <view class="modal-done" bindtap="closeDishModal">完成</view>
+        </view>
+    </view>
+
+    <!-- 通用提示：姓名未填 / 提交成功，5 秒自动关闭，点遮罩可提前关闭 -->
+    <view wx:if="{{showTip}}" class="tip-mask" bindtap="closeTip"></view>
+    <view wx:if="{{showTip}}" class="tip-card {{tipKind === 'success' ? 'tip-success' : 'tip-warn'}}">
+        <view class="tip-icon">{{tipKind === 'success' ? '✓' : '!'}}</view>
+        <view class="tip-body">
+            <text class="tip-title">{{tipText}}</text>
+            <text wx:if="{{tipKind === 'success'}}" class="tip-desc">订单已发送给管理者，共 {{lastCount}} 份</text>
+        </view>
+    </view>
+</view>

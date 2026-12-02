@@ -1,0 +1,56 @@
+<view class="page">
+    <view class="admin-hero">
+        <text class="admin-title">管理后台</text>
+        <text class="admin-subtitle">贤哥江西小炒 · 家用点餐管理</text>
+    </view>
+
+    <view class="menu-list">
+        <view class="menu-card" data-url="/pages/admin/categories" bindtap="goTo">
+            <view class="menu-icon cat">类</view>
+            <view class="menu-body">
+                <text class="menu-title">类别管理</text>
+                <text class="menu-desc">菜品类别与菜品材料管理</text>
+            </view>
+            <text class="menu-arrow">›</text>
+        </view>
+
+        <view class="menu-card" data-url="/pages/admin/dishes" bindtap="goTo">
+            <view class="menu-icon dish">菜</view>
+            <view class="menu-body">
+                <text class="menu-title">菜品管理</text>
+                <text class="menu-desc">新增、修改、查询、删除菜品</text>
+            </view>
+            <text class="menu-arrow">›</text>
+        </view>
+
+        <view class="menu-card order-card" data-url="/pages/admin/orders" bindtap="goTo">
+            <view class="menu-icon order">单</view>
+            <view class="menu-body">
+                <text class="menu-title">订单管理</text>
+                <text class="menu-desc">查看订单明细与汇总，完成菜品或整单</text>
+            </view>
+            <view wx:if="{{unreadOrders > 0}}" class="unread-badge">{{unreadOrders > 99 ? '99+' : unreadOrders}}</view>
+            <text class="menu-arrow">›</text>
+        </view>
+
+        <view class="menu-card" data-url="/pages/admin/stats" bindtap="goTo">
+            <view class="menu-icon stat">计</view>
+            <view class="menu-body">
+                <text class="menu-title">菜品统计</text>
+                <text class="menu-desc">按日期统计点菜数量，支持快捷时间范围</text>
+            </view>
+            <text class="menu-arrow">›</text>
+        </view>
+
+        <view class="menu-card" data-url="/pages/admin/feedback/feedback" bindtap="goTo">
+            <view class="menu-icon feedback">反</view>
+            <view class="menu-body">
+                <text class="menu-title">家人反馈</text>
+                <text class="menu-desc">查看家人提交的反馈与建议</text>
+            </view>
+            <text class="menu-arrow">›</text>
+        </view>
+    </view>
+
+    <button class="ghost-btn home-btn" bindtap="goHome">返回首页</button>
+</view>

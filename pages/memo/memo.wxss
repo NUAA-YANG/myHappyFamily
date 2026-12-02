@@ -1,0 +1,110 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 80rpx 32rpx 48rpx;
+    background: linear-gradient(180deg, #f6e7d3 0%, #fdf6f0 42%);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 60rpx;
+}
+
+.hero-kicker {
+    font-size: 22rpx;
+    letter-spacing: 8rpx;
+    color: #b08a63;
+}
+
+.hero-title {
+    margin-top: 16rpx;
+    font-size: 52rpx;
+    font-weight: 700;
+    letter-spacing: 6rpx;
+    color: #6b4028;
+}
+
+.hero-desc {
+    margin-top: 14rpx;
+    font-size: 25rpx;
+    color: #9c7a62;
+}
+
+.module-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+}
+
+.module-card {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 26rpx;
+    border: 2rpx solid rgba(176, 119, 63, 0.12);
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 8rpx 24rpx rgba(122, 35, 24, 0.07);
+}
+
+.module-icon {
+    display: flex;
+    width: 92rpx;
+    height: 92rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22rpx;
+    font-size: 44rpx;
+    flex-shrink: 0;
+    background: #f6e9df;
+    color: #a96a2e;
+}
+
+.module-card.outing .module-icon {
+    background: #e8f2e4;
+    color: #4f7a45;
+}
+
+.module-card.foodie .module-icon {
+    background: #fdebe2;
+    color: #b4552e;
+}
+
+.module-card.ticket .module-icon {
+    background: #e6eef7;
+    color: #4a6d99;
+}
+
+.module-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-left: 24rpx;
+    flex-direction: column;
+}
+
+.module-name {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #2b1a12;
+}
+
+.module-desc {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #8a7166;
+}
+
+.module-arrow {
+    margin-left: 12rpx;
+    color: #b0773f;
+    font-size: 48rpx;
+}
+
+.footer-note {
+    margin-top: 52rpx;
+    text-align: center;
+    font-size: 22rpx;
+    color: #b79a8c;
+}

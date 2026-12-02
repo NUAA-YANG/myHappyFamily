@@ -1,0 +1,81 @@
+<view class="page">
+    <!-- 欢迎区 -->
+    <view class="welcome">
+        <text class="welcome-greeting">欢迎回家</text>
+        <text class="welcome-title">今天，想做点什么？</text>
+        <view class="welcome-meta">
+            <text class="meta-date">{{dateText}}</text>
+            <text class="meta-dot">·</text>
+            <text class="meta-time">{{timeText}}</text>
+        </view>
+    </view>
+
+    <!-- 主推应用：贤哥江西小炒 -->
+    <view class="section-label">
+        <text class="section-text">常用应用</text>
+        <view class="section-rule"></view>
+        <text class="section-count">02</text>
+    </view>
+
+    <view class="feature-card" data-url="{{primary.url}}" bindtap="openApp">
+        <view class="feature-glow"></view>
+        <view class="feature-top">
+            <view class="feature-icon-wrap">
+                <image class="feature-icon" src="{{primary.icon}}" mode="aspectFit"></image>
+            </view>
+            <view class="feature-tag">主力应用</view>
+        </view>
+        <text class="feature-name">{{primary.name}}</text>
+        <text class="feature-desc">浏览菜品 · 家人点餐 · 管理后台</text>
+        <view class="feature-enter">
+            <text class="enter-text">进入应用</text>
+            <text class="enter-arrow">→</text>
+        </view>
+    </view>
+
+    <view class="feature-card secondary" data-url="{{secondary.url}}" bindtap="openApp">
+        <view class="feature-glow"></view>
+        <view class="feature-top">
+            <view class="feature-icon-wrap">
+                <text class="feature-glyph">{{secondary.glyph}}</text>
+            </view>
+            <view class="feature-tag">时光收藏</view>
+        </view>
+        <text class="feature-name">{{secondary.name}}</text>
+        <text class="feature-desc">{{secondary.desc}}</text>
+        <view class="feature-enter">
+            <text class="enter-text">进入应用</text>
+            <text class="enter-arrow">→</text>
+        </view>
+    </view>
+
+    <!-- 其他应用 -->
+    <view class="section-label">
+        <text class="section-text">更多应用</text>
+        <view class="section-rule"></view>
+        <text class="section-count">03</text>
+    </view>
+
+    <view class="mini-grid">
+        <view
+            wx:for="{{others}}"
+            wx:key="id"
+            class="mini-card"
+            data-url="{{item.url}}"
+            bindtap="openApp"
+        >
+            <view class="mini-icon">
+                <text wx:if="{{item.emoji}}" class="mini-glyph">{{item.emoji}}</text>
+            </view>
+            <text class="mini-name">{{item.name}}</text>
+            <text class="mini-desc">{{item.desc}}</text>
+        </view>
+    </view>
+
+    <view class="footer-note">
+        <text>为每个家，留一个入口</text>
+    </view>
+
+    <!-- 页面内提示 -->
+    <view wx:if="{{tip}}" class="local-tip">{{tip}}</view>
+</view>
