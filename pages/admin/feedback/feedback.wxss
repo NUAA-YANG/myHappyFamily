@@ -1,0 +1,369 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 40rpx 32rpx 180rpx;
+    background: #fdf6f0;
+}
+
+.state-box {
+    display: flex;
+    min-height: 70vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24rpx;
+}
+
+.state-text {
+    font-size: 28rpx;
+    color: #8a7166;
+}
+
+.list-head {
+    display: flex;
+    margin-bottom: 28rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.list-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #7a2318;
+}
+
+.head-right {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.unread-badge {
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 22rpx;
+}
+
+.refresh-btn {
+    padding: 12rpx 24rpx;
+    border-radius: 999rpx;
+    background: #fdeee7;
+    color: #c0392b;
+    font-size: 24rpx;
+}
+
+.empty-hint {
+    padding: 100rpx 0;
+    text-align: center;
+    font-size: 26rpx;
+    color: #a08a7e;
+}
+
+.feedback-card {
+    margin-bottom: 24rpx;
+    padding: 28rpx;
+    border-radius: 20rpx;
+    background: #ffffff;
+    box-shadow: 0 6rpx 20rpx rgba(122, 35, 24, 0.06);
+}
+
+.feedback-card.card-read {
+    opacity: 0.72;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.head-left {
+    display: flex;
+    align-items: center;
+    gap: 14rpx;
+    min-width: 0;
+}
+
+.fb-name {
+    font-size: 30rpx;
+    font-weight: 700;
+    color: #2b1a12;
+}
+
+.read-tag {
+    padding: 4rpx 14rpx;
+    border-radius: 999rpx;
+    background: #f0e8e2;
+    color: #9a8275;
+    font-size: 20rpx;
+}
+
+.unread-dot {
+    width: 14rpx;
+    height: 14rpx;
+    border-radius: 50%;
+    background: #c0392b;
+}
+
+.card-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.read-btn,
+.del-btn {
+    padding: 10rpx 18rpx;
+    border-radius: 999rpx;
+    font-size: 22rpx;
+}
+
+.read-btn {
+    background: #fdeee7;
+    color: #c0392b;
+}
+
+.read-btn.is-read {
+    background: #f6e9df;
+    color: #9a8275;
+}
+
+.del-btn {
+    background: #fbe9e7;
+    color: #b0453a;
+}
+
+.fb-time {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 22rpx;
+    color: #a08a7e;
+}
+
+.fb-content {
+    display: block;
+    margin-top: 18rpx;
+    font-size: 28rpx;
+    color: #5c4034;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* 删除确认弹层（页面内，预览器可用） */
+.confirm-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40rpx;
+    box-sizing: border-box;
+    background: rgba(43, 26, 18, 0.55);
+}
+
+.confirm-card {
+    width: 100%;
+    max-width: 620rpx;
+    padding: 40rpx 36rpx 32rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.confirm-title {
+    display: block;
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #7a2318;
+    text-align: center;
+}
+
+.confirm-content {
+    display: block;
+    margin-top: 20rpx;
+    font-size: 27rpx;
+    line-height: 1.6;
+    color: #7a5c4d;
+    text-align: center;
+}
+
+.confirm-actions {
+    display: flex;
+    margin-top: 36rpx;
+    gap: 20rpx;
+}
+
+.confirm-cancel,
+.confirm-ok {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    height: 76rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.confirm-cancel::after,
+.confirm-ok::after {
+    border: none;
+}
+
+.confirm-cancel {
+    background: #f6e9df;
+    color: #7a5c4d;
+}
+
+.confirm-ok {
+    background: #c0392b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 悬浮我要反馈按钮 */
+.fab-feedback {
+    position: fixed;
+    right: 36rpx;
+    bottom: 60rpx;
+    z-index: 25;
+    padding: 22rpx 40rpx;
+    border-radius: 999rpx;
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 28rpx;
+    font-weight: 600;
+    box-shadow: 0 10rpx 28rpx rgba(192, 57, 43, 0.32);
+}
+
+/* 我要反馈提交弹窗 */
+.submit-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(43, 26, 18, 0.5);
+}
+
+.submit-sheet {
+    position: fixed;
+    left: 40rpx;
+    right: 40rpx;
+    top: 50%;
+    z-index: 41;
+    box-sizing: border-box;
+    max-height: 84vh;
+    overflow-y: auto;
+    padding: 36rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    transform: translateY(-50%);
+}
+
+.submit-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.submit-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #7a2318;
+}
+
+.submit-close {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 50%;
+    background: #f6e9df;
+    color: #7a5c4d;
+    font-size: 34rpx;
+    line-height: 44rpx;
+    text-align: center;
+}
+
+.submit-desc {
+    display: block;
+    margin-top: 14rpx;
+    font-size: 23rpx;
+    line-height: 1.5;
+    color: #9a8275;
+}
+
+.submit-row {
+    display: flex;
+    align-items: center;
+    margin-top: 28rpx;
+    padding: 20rpx 0;
+    border-bottom: 2rpx solid #f0e3d9;
+}
+
+.submit-label {
+    width: 140rpx;
+    flex-shrink: 0;
+    font-size: 27rpx;
+    font-weight: 600;
+    color: #5c4034;
+}
+
+.submit-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 27rpx;
+}
+
+.submit-block {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24rpx;
+}
+
+.submit-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    height: 280rpx;
+    margin-top: 16rpx;
+    padding: 20rpx;
+    border: 2rpx solid #f0e3d9;
+    border-radius: 16rpx;
+    background: #fffdfb;
+    font-size: 27rpx;
+    line-height: 1.6;
+}
+
+.submit-btn {
+    margin-top: 32rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    border-radius: 16rpx;
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 29rpx;
+    font-weight: 700;
+    text-align: center;
+}
+
+.local-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 180rpx;
+    z-index: 60;
+    transform: translateX(-50%);
+    padding: 16rpx 28rpx;
+    border-radius: 12rpx;
+    background: rgba(43, 26, 18, 0.86);
+    color: #ffffff;
+    font-size: 26rpx;
+    white-space: nowrap;
+}

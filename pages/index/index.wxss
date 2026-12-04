@@ -1,0 +1,102 @@
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 80rpx 32rpx 48rpx;
+    background: linear-gradient(180deg, #fbe3d6 0%, #fdf6f0 40%);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-bottom: 56rpx;
+}
+
+.logo {
+    width: 180rpx;
+    height: 180rpx;
+    border-radius: 32rpx;
+    background: #ffffff;
+    box-shadow: 0 12rpx 32rpx rgba(122, 35, 24, 0.18);
+}
+
+.brand {
+    margin-top: 28rpx;
+    font-size: 44rpx;
+    font-weight: 700;
+    color: #7a2318;
+}
+
+.tagline {
+    margin-top: 12rpx;
+    font-size: 26rpx;
+    color: #a06a58;
+}
+
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+}
+
+.entry-card {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 26rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    box-shadow: 0 8rpx 24rpx rgba(122, 35, 24, 0.08);
+}
+
+.entry-icon {
+    display: flex;
+    width: 88rpx;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20rpx;
+    font-size: 42rpx;
+    background: #fdeee7;
+    flex-shrink: 0;
+}
+
+.entry-card.calendar .entry-icon {
+    background: #fbe0dc;
+}
+
+.entry-card.admin .entry-icon {
+    background: #fbe9e7;
+}
+
+.entry-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin-left: 24rpx;
+    flex-direction: column;
+}
+
+.entry-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #2b1a12;
+}
+
+.entry-desc {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: #8a7166;
+}
+
+.entry-arrow {
+    margin-left: 12rpx;
+    color: #c0392b;
+    font-size: 48rpx;
+}
+
+.footer-note {
+    margin-top: 48rpx;
+    text-align: center;
+    font-size: 22rpx;
+    color: #b79a8c;
+}

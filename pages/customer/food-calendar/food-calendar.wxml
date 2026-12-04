@@ -1,0 +1,51 @@
+<view class="page">
+    <view class="hero">
+        <text class="hero-title">美食日历</text>
+        <text class="hero-desc">肚子圆滚滚，看看那天都吃了啥</text>
+    </view>
+
+    <view class="calendar-card">
+        <view class="calendar-head">
+            <text class="month-arrow" bindtap="prevMonth">‹</text>
+            <text class="month-label">{{monthLabel}}</text>
+            <text class="month-arrow" bindtap="nextMonth">›</text>
+        </view>
+
+        <view class="weekday-row">
+            <text wx:for="{{weekdays}}" wx:key="*this" class="weekday-cell">{{item}}</text>
+        </view>
+
+        <view class="calendar-grid">
+            <view
+                wx:for="{{calendarCells}}"
+                wx:for-item="cell"
+                wx:key="key"
+                class="day-cell {{cell.empty ? 'day-empty' : ''}} {{cell.hasOrder ? 'day-has-order' : ''}} {{cell.isToday ? 'day-today' : ''}}"
+                data-key="{{cell.key}}"
+                bindtap="openDay"
+            >
+                <text wx:if="{{!cell.empty}}" class="day-num">{{cell.day}}</text>
+                <view wx:if="{{cell.hasOrder}}" class="day-dot"></view>
+            </view>
+        </view>
+
+        <view class="calendar-foot">
+            <text>本月 {{orderDayCount}} 天有记录</text>
+        </view>
+    </view>
+
+    <view class="legend">
+        <view class="legend-item">
+            <view class="legend-swatch legend-order"></view>
+            <text>当天有点单</text>
+        </view>
+        <view class="legend-item">
+            <view class="legend-swatch legend-today"></view>
+            <text>今天</text>
+        </view>
+    </view>
+
+    <view class="tips">
+        <text>点淡红色的日期，查看当天的点单记录</text>
+    </view>
+</view>

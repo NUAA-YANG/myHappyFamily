@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/index/index",
+    "pages/customer/customer",
+    "pages/customer/order-history/order-history",
+    "pages/customer/food-calendar/food-calendar",
+    "pages/customer/dish-detail/dish-detail",
+    "pages/customer/feedback/feedback",
+    "pages/admin/admin",
+    "pages/admin/categories",
+    "pages/admin/dishes",
+    "pages/admin/orders",
+    "pages/admin/stats",
+    "pages/admin/feedback/feedback",
+    "pages/memo/memo",
+    "pages/memo/timeline/timeline",
+    "pages/memo/outings/outings",
+    "pages/family/family"
+  ],
+  "window": {
+    "navigationBarTitleText": "我的欢乐小家庭",
+    "navigationBarBackgroundColor": "#c0392b",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fdf6f0",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

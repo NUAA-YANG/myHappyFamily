@@ -1,0 +1,148 @@
+<view class="page">
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载探店记录…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <!-- 列表 -->
+    <view wx:else class="list-view">
+        <view class="list-head">
+            <text class="list-title">美食探店（{{allList.length}}）</text>
+            <view class="add-btn" bindtap="openAdd">+ 新增</view>
+        </view>
+        <view class="filter-row">
+            <picker mode="date" value="{{filterDate}}" end="2099-12-31" bindchange="onFilterDateChange">
+                <view class="filter-picker {{filterDate ? '' : 'ph'}}">{{filterDate || '按日期查询'}}</view>
+            </picker>
+            <view class="filter-btn" bindtap="applyFilter">查询</view>
+            <view wx:if="{{filterDate}}" class="filter-clear" bindtap="clearFilter">全部</view>
+        </view>
+        <view wx:if="{{list.length === 0}}" class="empty-hint">{{filterDate ? '这一天没有探店记录' : '暂无探店记录，点右上角新增一条吧'}}</view>
+        <view wx:for="{{list}}" wx:key="id" class="record-card" data-id="{{item.id}}" bindtap="openDetail">
+            <view wx:if="{{item.images.length > 0}}" class="card-cover">
+                <image class="cover-img" src="{{item.images[0]}}" mode="aspectFill"></image>
+                <view wx:if="{{item.images.length > 1}}" class="cover-count">{{item.images.length}} 张</view>
+            </view>
+            <view wx:else class="card-cover card-cover-ph">◈</view>
+            <view class="card-body">
+                <view class="card-title-row">
+                    <text class="card-title">{{item.titleText}}</text>
+                    <text class="card-amount">¥{{item.amountText}}</text>
+                </view>
+                <view class="card-meta">
+                    <text class="meta-date">{{item.dateText}}</text>
+                    <text wx:if="{{item.shopName && item.title !== item.shopName}}" class="meta-companion">{{item.shopName}}</text>
+                    <text wx:if="{{item.spender}}" class="meta-companion">{{item.spender}}</text>
+                </view>
+                <text wx:if="{{item.recommended}}" class="card-content">推荐：{{item.recommended}}</text>
+            </view>
+            <view class="card-actions">
+                <text class="icon-btn edit" catchtap="openEdit" data-id="{{item.id}}">✏️</text>
+                <text class="icon-btn del" catchtap="askDelete" data-id="{{item.id}}">🗑️</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 新增 / 编辑表单：居中悬浮框，与菜品管理一致 -->
+    <view wx:if="{{showForm}}" class="mask" bindtap="closeForm"></view>
+    <view wx:if="{{showForm}}" class="form-modal" style="height: {{formModalHeight}}px;">
+        <view class="form-scroll">
+            <view class="sheet-head">
+                <text class="sheet-title">{{editingId ? '编辑探店记录' : '新增探店记录'}}</text>
+                <text class="sheet-close" catchtap="closeForm">×</text>
+            </view>
+            <view class="form-block">
+                <text class="block-label">标题</text>
+                <input class="form-input" placeholder="给这次探店起个名字" value="{{form.title}}" bindinput="onFieldInput" data-field="title" maxlength="60" />
+            </view>
+            <view class="form-block">
+                <text class="block-label">店名</text>
+                <input class="form-input" placeholder="如：老江西小炒" value="{{form.shopName}}" bindinput="onFieldInput" data-field="shopName" maxlength="60" />
+            </view>
+            <view class="form-block">
+                <text class="block-label">消费人</text>
+                <input class="form-input" placeholder="谁去吃的" value="{{form.spender}}" bindinput="onFieldInput" data-field="spender" maxlength="60" />
+            </view>
+            <view class="form-block">
+                <text class="block-label">消费总额（元）</text>
+                <input class="form-input" type="digit" placeholder="如：128" value="{{form.totalAmount}}" bindinput="onFieldInput" data-field="totalAmount" maxlength="12" />
+            </view>
+            <view class="form-block">
+                <text class="block-label">推荐菜品</text>
+                <input class="form-input" placeholder="如：小炒黄牛肉、瓦罐汤" value="{{form.recommended}}" bindinput="onFieldInput" data-field="recommended" maxlength="120" />
+            </view>
+            <view class="form-block">
+                <text class="block-label">日期</text>
+                <view class="date-row">
+                    <picker mode="date" value="{{form.visitDate}}" end="2099-12-31" bindchange="onDateChange" data-field="visitDate">
+                        <view class="date-picker {{form.visitDate ? '' : 'ph'}}">{{form.visitDate || '请选择日期'}}</view>
+                    </picker>
+                    <view class="today-btn" bindtap="useToday">今天</view>
+                </view>
+            </view>
+            <view class="form-block">
+                <text class="block-label">内容</text>
+                <textarea class="form-textarea" placeholder="味道怎么样、环境如何、值得再去吗" value="{{form.content}}" bindinput="onFieldInput" data-field="content" maxlength="500" auto-height></textarea>
+            </view>
+            <view class="form-block">
+                <text class="block-label">照片（最多 {{6 - form.images.length}} 张可加）</text>
+                <view class="img-grid">
+                    <view wx:for="{{form.images}}" wx:key="*this" class="img-cell">
+                        <image class="img-thumb" src="{{item}}" mode="aspectFill"></image>
+                        <view class="img-remove" data-index="{{index}}" bindtap="removeImage">×</view>
+                    </view>
+                    <view wx:if="{{form.images.length < 6}}" class="img-add" bindtap="chooseImages">+ 选择图片</view>
+                </view>
+                <text class="img-tip">从相册或相机选取</text>
+            </view>
+        </view>
+        <view class="form-footer">
+            <button class="primary-btn sheet-submit" disabled="{{saving}}" bindtap="save">{{saving ? '保存中…' : (editingId ? '保存修改' : '保存')}}</button>
+        </view>
+    </view>
+
+    <!-- 详情弹窗 -->
+    <view wx:if="{{showDetail}}" class="mask" bindtap="closeDetail"></view>
+    <view wx:if="{{showDetail}}" class="detail-modal" style="height: {{modalHeight}}px;">
+        <view class="modal-close" bindtap="closeDetail">×</view>
+        <view class="modal-scroll">
+            <view class="detail-image-wrap" bindtouchstart="onCarouselTouchStart" bindtouchend="onCarouselTouchEnd">
+                <image wx:if="{{detailCurrentImage}}" class="detail-image" src="{{detailCurrentImage}}" mode="widthFix"></image>
+                <view wx:else class="detail-image detail-image-ph">◈</view>
+            </view>
+            <view wx:if="{{detailImages.length > 1}}" class="modal-dots">
+                <view wx:for="{{detailImages}}" wx:key="*this" class="modal-dot {{index === detailImageIndex ? 'active' : ''}}"></view>
+            </view>
+            <view class="detail-body">
+                <view class="detail-title-row">
+                    <text class="detail-title">{{detailItem.titleText}}</text>
+                    <text class="detail-amount">¥{{detailItem.amountText}}</text>
+                </view>
+                <view class="detail-line"><text class="detail-label">日期</text><text class="detail-value">{{detailItem.dateText}}</text></view>
+                <view wx:if="{{detailItem.shopName}}" class="detail-line"><text class="detail-label">店名</text><text class="detail-value">{{detailItem.shopName}}</text></view>
+                <view wx:if="{{detailItem.spender}}" class="detail-line"><text class="detail-label">消费人</text><text class="detail-value">{{detailItem.spender}}</text></view>
+                <view wx:if="{{detailItem.recommended}}" class="detail-line"><text class="detail-label">推荐菜品</text><text class="detail-value">{{detailItem.recommended}}</text></view>
+                <view wx:if="{{detailItem.content}}" class="detail-section">
+                    <text class="detail-label">内容</text>
+                    <text class="detail-text">{{detailItem.content}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 删除确认 -->
+    <view wx:if="{{showConfirm}}" class="confirm-mask" bindtap="cancelDelete"></view>
+    <view wx:if="{{showConfirm}}" class="confirm-card">
+        <view class="confirm-title">删除探店记录</view>
+        <view class="confirm-content">确定删除「{{deleteTarget.titleText}}」吗？删除后不可恢复。</view>
+        <view class="confirm-actions">
+            <view class="confirm-cancel" bindtap="cancelDelete">取消</view>
+            <view class="confirm-ok" bindtap="confirmDelete">{{deleting ? '删除中…' : '删除'}}</view>
+        </view>
+    </view>
+
+    <view wx:if="{{toast}}" class="local-toast" bindtap="noop">{{toast}}</view>
+</view>

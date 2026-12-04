@@ -1,0 +1,135 @@
+<view class="page">
+    <!-- 下拉菜单外部点击关闭：透明遮罩，层级低于菜单 -->
+    <view wx:if="{{showUserMenu && isLoggedIn}}" class="user-menu-mask" bindtap="closeUserMenu"></view>
+
+    <!-- 右上角登录 / 用户信息 -->
+    <view class="auth-corner">
+        <view wx:if="{{!isLoggedIn}}" class="login-entry" bindtap="openLogin">登录</view>
+        <view wx:else class="user-entry {{showUserMenu ? 'expanded' : ''}}" bindtap="toggleUserMenu">
+            <image wx:if="{{userAvatar}}" class="user-avatar" src="{{userAvatar}}" mode="aspectFill"></image>
+            <view wx:else class="user-avatar user-avatar-ph">家</view>
+            <text wx:if="{{showUserMenu}}" class="user-name">{{userNickname}}</text>
+        </view>
+        <view wx:if="{{showUserMenu && isLoggedIn}}" class="user-menu">
+            <view class="user-menu-id">
+                <text class="user-menu-id-label">用户 ID</text>
+                <text class="user-menu-id-value">{{userId}}</text>
+            </view>
+            <view class="user-menu-item" bindtap="copyUserId">复制用户 ID</view>
+            <view class="user-menu-item" bindtap="goFamily">我的家庭</view>
+            <view class="user-menu-item" bindtap="goMyFeedback">我的反馈</view>
+            <view class="user-menu-item" bindtap="confirmLogout">退出登录</view>
+        </view>
+    </view>
+
+    <!-- 欢迎区 -->
+    <view class="welcome">
+        <text class="welcome-greeting">欢迎回家</text>
+        <text class="welcome-title">今天，想做点什么？</text>
+        <view class="welcome-meta">
+            <text class="meta-date">{{dateText}}</text>
+            <text class="meta-dot">·</text>
+            <text class="meta-time">{{timeText}}</text>
+        </view>
+    </view>
+
+    <!-- 主推应用：贤哥江西小炒 -->
+    <view class="section-label">
+        <text class="section-text">常用应用</text>
+        <view class="section-rule"></view>
+        <text class="section-count">02</text>
+    </view>
+
+    <view class="feature-card" data-url="{{primary.url}}" bindtap="openApp">
+        <view class="feature-glow"></view>
+        <view class="feature-top">
+            <view class="feature-icon-wrap">
+                <image class="feature-icon" src="{{primary.icon}}" mode="aspectFit"></image>
+            </view>
+            <view class="feature-tag">主力应用</view>
+        </view>
+        <text class="feature-name">{{primary.name}}</text>
+        <text class="feature-desc">浏览菜品 · 家人点餐 · 管理后台</text>
+        <view class="feature-enter">
+            <text class="enter-text">进入应用</text>
+            <text class="enter-arrow">→</text>
+        </view>
+    </view>
+
+    <view class="feature-card secondary" data-url="{{secondary.url}}" bindtap="openApp">
+        <view class="feature-glow"></view>
+        <view class="feature-top">
+            <view class="feature-icon-wrap">
+                <text class="feature-glyph">{{secondary.glyph}}</text>
+            </view>
+            <view class="feature-tag">时光收藏</view>
+        </view>
+        <text class="feature-name">{{secondary.name}}</text>
+        <text class="feature-desc">{{secondary.desc}}</text>
+        <view class="feature-enter">
+            <text class="enter-text">进入应用</text>
+            <text class="enter-arrow">→</text>
+        </view>
+    </view>
+
+    <!-- 其他应用 -->
+    <view class="section-label">
+        <text class="section-text">更多应用</text>
+        <view class="section-rule"></view>
+        <text class="section-count">03</text>
+    </view>
+
+    <view class="mini-grid">
+        <view
+            wx:for="{{others}}"
+            wx:key="id"
+            class="mini-card"
+            data-url="{{item.url}}"
+            bindtap="openApp"
+        >
+            <view class="mini-icon">
+                <text wx:if="{{item.emoji}}" class="mini-glyph">{{item.emoji}}</text>
+            </view>
+            <text class="mini-name">{{item.name}}</text>
+            <text class="mini-desc">{{item.desc}}</text>
+        </view>
+    </view>
+
+    <view class="footer-note">
+        <text>为每个家，留一个入口</text>
+    </view>
+
+    <!-- 登录弹窗：微信头像昵称授权 + 昵称输入 -->
+    <view wx:if="{{showLogin}}" class="mask" bindtap="closeLogin"></view>
+    <view wx:if="{{showLogin}}" class="login-sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">登录我的家</text>
+            <view class="sheet-close" bindtap="closeLogin">×</view>
+        </view>
+        <text class="sheet-desc">登录后可使用小炒点餐与朝花夕拾；信息仅保存在本机。</text>
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+            <image wx:if="{{formAvatar}}" class="avatar-preview" src="{{formAvatar}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-preview avatar-ph">+</view>
+            <text class="avatar-hint">点击获取微信头像</text>
+        </button>
+        <view class="nickname-row">
+            <text class="nickname-label">昵称</text>
+            <input class="nickname-input" type="nickname" placeholder="请输入昵称" value="{{formNickname}}" bindinput="onNicknameInput" maxlength="20" />
+        </view>
+        <view class="login-submit" bindtap="doLogin">{{logging ? '登录中…' : '登录'}}</view>
+    </view>
+
+    <!-- 退出确认 -->
+    <view wx:if="{{showLogoutConfirm}}" class="mask" bindtap="cancelLogout"></view>
+    <view wx:if="{{showLogoutConfirm}}" class="confirm-card">
+        <view class="confirm-title">退出登录</view>
+        <view class="confirm-content">退出后需重新登录才能进入应用，确定吗？</view>
+        <view class="confirm-actions">
+            <view class="confirm-cancel" bindtap="cancelLogout">取消</view>
+            <view class="confirm-ok" bindtap="doLogout">退出</view>
+        </view>
+    </view>
+
+    <!-- 页面内提示 -->
+    <view wx:if="{{tip}}" class="local-tip">{{tip}}</view>
+</view>

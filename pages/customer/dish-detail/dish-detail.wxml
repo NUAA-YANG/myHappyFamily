@@ -1,0 +1,32 @@
+<view class="page">
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载菜品…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="goBack">返回点菜</button>
+    </view>
+    <view wx:else class="detail-wrap">
+        <image class="detail-image" src="{{dish.cover}}" mode="aspectFill"></image>
+
+        <view class="detail-card">
+            <text class="detail-name">{{dish.name}}</text>
+            <view class="price-row">
+                <text class="price">¥{{dish.price}}</text>
+                <text class="unit">/ {{dish.unit}}</text>
+            </view>
+
+            <view class="detail-section">
+                <text class="section-label">所需材料</text>
+                <text class="section-text">{{dish.materialsText}}</text>
+            </view>
+
+            <view class="detail-section">
+                <text class="section-label">菜品描述</text>
+                <text class="section-text">{{dish.descriptionText}}</text>
+            </view>
+        </view>
+
+        <button class="primary-btn back-btn" bindtap="goBack">返回点菜</button>
+    </view>
+</view>

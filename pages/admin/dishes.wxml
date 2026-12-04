@@ -1,0 +1,145 @@
+<view class="page">
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载菜品…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else>
+        <!-- 顶部不透明遮罩：滚动时菜品不会透到搜索框周围 -->
+        <view class="top-backdrop"></view>
+        <view class="search-bar">
+            <input class="search-input" placeholder="搜索菜品名称" value="{{keyword}}" bindinput="onSearchInput" bindconfirm="doSearch" />
+            <view class="search-btn" bindtap="doSearch">搜索</view>
+        </view>
+
+        <!-- 左侧类别：固定，随右侧菜品滚动自动高亮 -->
+        <view class="cat-side">
+                <view id="cat-0" class="cat-side-item {{activeCatId === 0 ? 'active' : ''}}" data-id="0" bindtap="selectCat">全部</view>
+                <view wx:for="{{categories}}" wx:key="id" id="cat-{{item.id}}" class="cat-side-item {{activeCatId === item.id ? 'active' : ''}}" data-id="{{item.id}}" bindtap="selectCat">{{item.name}}</view>
+        </view>
+
+        <!-- 右侧菜品：随整页滚动，触摸位移驱动左侧分类联动 -->
+        <view class="dish-main" bindtouchstart="onDishTouchStart" bindtouchmove="onDishTouchMove" bindtouchend="onDishTouchEnd">
+                <view id="list-top" class="list-top-anchor"></view>
+                <view wx:if="{{groupedDishes.length === 0}}" class="empty-hint">本类暂无菜品</view>
+                <view wx:for="{{groupedDishes}}" wx:key="id" wx:for-item="group" id="group-{{group.id}}" class="dish-group">
+                    <view class="group-title">{{group.name}}</view>
+                    <view wx:for="{{group.dishes}}" wx:for-item="item" wx:key="id" class="dish-row">
+                        <image wx:if="{{item.imageUrl}}" class="dish-thumb" src="{{item.imageUrl}}" mode="aspectFill"></image>
+                        <view wx:else class="dish-thumb dish-thumb-ph">🥘</view>
+                        <view class="dish-info">
+                            <view class="dish-name-line">
+                                <text class="dish-name">{{item.name}}</text>
+                                <text class="dish-cat">{{item.catName}}</text>
+                            </view>
+                            <text class="dish-price">¥{{item.price}} / {{item.unit}}</text>
+                            <text wx:if="{{item.materials}}" class="dish-materials">材料：{{item.materials}}</text>
+                        </view>
+                        <view class="row-actions">
+                            <view class="mini-btn edit" aria-label="修改菜品" data-id="{{item.id}}" bindtap="openEdit">
+                                <view class="icon-pencil"></view>
+                            </view>
+                            <view class="mini-btn del" aria-label="删除菜品" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="remove">
+                                <view class="icon-trash"></view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+        </view>
+
+        <button class="primary-btn add-btn" bindtap="openAdd">+ 新增菜品</button>
+    </view>
+
+    <!-- 表单弹层：居中、可上下滑动 -->
+    <view wx:if="{{showForm}}" class="mask" bindtap="closeForm"></view>
+    <view wx:if="{{showForm}}" class="form-modal">
+        <scroll-view scroll-y class="form-scroll">
+            <view class="sheet-title">{{editingId ? '修改菜品' : '新增菜品'}}</view>
+            <view class="form-row">
+                <text class="form-label">名称</text>
+                <input class="form-input" placeholder="菜品名称" value="{{form.name}}" bindinput="onFieldInput" data-field="name" maxlength="30" />
+            </view>
+            <view class="form-row">
+                <text class="form-label">类别</text>
+                <view class="select-wrap">
+                    <view class="select-box" bindtap="toggleCatSelect">
+                        <text class="select-value {{form.catIndex >= 0 ? '' : 'placeholder'}}">{{form.catName || '请选择类别'}}</text>
+                        <text class="select-arrow {{catPickerOpen ? 'open' : ''}}">▾</text>
+                    </view>
+                    <view wx:if="{{catPickerOpen}}" class="select-options">
+                        <view wx:for="{{categories}}" wx:for-index="catIdx" wx:key="id" class="select-option {{form.catIndex === catIdx ? 'selected' : ''}}" data-index="{{catIdx}}" bindtap="pickCat">{{item.name}}</view>
+                        <view wx:if="{{categories.length === 0}}" class="select-empty">暂无类别，请先到类别管理新增</view>
+                    </view>
+                </view>
+            </view>
+            <view class="form-row">
+                <text class="form-label">单价</text>
+                <input class="form-input" type="digit" placeholder="0.00" value="{{form.price}}" bindinput="onFieldInput" data-field="price" />
+            </view>
+            <view class="form-row">
+                <text class="form-label">单位</text>
+                <input class="form-input" placeholder="如：份、斤" value="{{form.unit}}" bindinput="onFieldInput" data-field="unit" maxlength="10" />
+            </view>
+            <view class="form-block material-block">
+                <view class="block-label">所需材料（左右滑动切换类型，可多选）</view>
+                <view class="material-viewport" bindtouchstart="onMatTouchStart" catchtouchmove="onMatTouchMove" bindtouchend="onMatTouchEnd">
+                    <view class="material-scroll" style="transform: translateY(-{{matScrollTop}}px);">
+                        <view class="material-picker">
+                            <view
+                                wx:for="{{currentMaterialItems}}"
+                                wx:for-item="mat"
+                                wx:key="id"
+                                class="mat-chip {{mat.selected ? 'selected' : ''}}"
+                                data-name="{{mat.name}}"
+                                bindtap="toggleMaterial"
+                            >{{mat.name}}</view>
+                            <view wx:if="{{currentMaterialItems.length === 0}}" class="mat-empty">暂无「{{currentMaterialType}}」材料，请先到「类别管理 - 菜品材料」添加</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="material-pager">共 {{materialPages.length}} 页 · 第 {{matPageIndex + 1}}/{{materialPages.length}} 页 · {{currentMaterialType}}</view>
+            </view>
+
+            <view class="form-block">
+                <view class="block-label">菜品图片（最多 3 张，第一张为封面）</view>
+                <view class="image-grid">
+                    <view wx:for="{{form.images}}" wx:key="*this" class="img-cell">
+                        <image class="img-preview" src="{{item}}" mode="aspectFill"></image>
+                        <view wx:if="{{index === 0}}" class="cover-tag">封面</view>
+                        <view class="img-remove" data-index="{{index}}" bindtap="removeImage">×</view>
+                    </view>
+                    <view wx:if="{{form.images.length < 3}}" class="img-add" bindtap="chooseImages">+ 选择图片</view>
+                </view>
+                <view class="img-tip">从手机相册或相机选取，未选择时使用默认图片</view>
+            </view>
+
+            <view class="form-block form-block-col">
+                <view class="block-label">描述</view>
+                <textarea class="form-textarea" placeholder="选填，可输入菜品做法、口味等描述" value="{{form.description}}" bindinput="onFieldInput" data-field="description" maxlength="200" auto-height></textarea>
+            </view>
+        </scroll-view>
+
+        <!-- 保存按钮固定在弹窗底部，内容再多也能点击 -->
+        <view class="form-footer">
+            <button class="primary-btn sheet-submit" disabled="{{saving}}" bindtap="save">
+                {{saving ? '保存中…' : '保存'}}
+            </button>
+        </view>
+    </view>
+
+    <!-- 删除确认弹层 -->
+    <view wx:if="{{showDeleteConfirm}}" class="mask" bindtap="cancelRemove"></view>
+    <view wx:if="{{showDeleteConfirm}}" class="confirm-sheet">
+        <view class="confirm-title">删除菜品</view>
+        <view class="confirm-content">确定删除「{{deleteName}}」吗？删除后无法恢复。</view>
+        <view class="confirm-actions">
+            <button class="confirm-btn cancel" bindtap="cancelRemove">取消</button>
+            <button class="confirm-btn danger" disabled="{{removing}}" bindtap="confirmRemove">{{removing ? '删除中…' : '删除'}}</button>
+        </view>
+    </view>
+
+    <view wx:if="{{toastText}}" class="custom-toast">{{toastText}}</view>
+</view>

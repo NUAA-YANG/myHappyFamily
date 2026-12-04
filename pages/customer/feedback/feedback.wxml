@@ -1,0 +1,26 @@
+<view class="page">
+    <view class="feedback-hero">
+        <text class="hero-title">我要反馈</text>
+        <text class="hero-desc">菜品建议、口味想法或遇到的问题，都可以告诉我们</text>
+    </view>
+
+    <view class="form-card">
+        <view class="form-row">
+            <text class="form-label">反馈人</text>
+            <input class="form-input" placeholder="请输入你的姓名" value="{{name}}" bindinput="onNameInput" maxlength="20" />
+        </view>
+        <view class="form-block">
+            <text class="form-label">反馈内容</text>
+            <textarea class="form-textarea" placeholder="请输入反馈内容" value="{{content}}" bindinput="onContentInput" maxlength="500"></textarea>
+        </view>
+        <button class="primary-btn submit-btn" disabled="{{submitting}}" bindtap="submit">
+            {{submitting ? '提交中…' : '提交反馈'}}
+        </button>
+    </view>
+
+    <view wx:if="{{showTip}}" class="tip-mask" bindtap="closeTip"></view>
+    <view wx:if="{{showTip}}" class="tip-card {{tipKind === 'success' ? 'tip-success' : 'tip-warn'}}">
+        <view class="tip-icon">{{tipKind === 'success' ? '✓' : '!'}}</view>
+        <text class="tip-text">{{tipText}}</text>
+    </view>
+</view>

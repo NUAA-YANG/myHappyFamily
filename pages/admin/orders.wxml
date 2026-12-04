@@ -1,0 +1,200 @@
+<view class="page">
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载订单…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else>
+        <!-- 视图切换 -->
+        <view class="tab-bar">
+            <view class="tab {{tab === 'material' ? 'active' : ''}}" data-tab="material" bindtap="switchTab">材料汇总</view>
+            <view class="tab {{tab === 'summary' ? 'active' : ''}}" data-tab="summary" bindtap="switchTab">菜品汇总</view>
+            <view class="tab {{tab === 'detail' ? 'active' : ''}}" data-tab="detail" bindtap="switchTab">订单明细</view>
+        </view>
+
+        <!-- 材料汇总：按今日待做菜品统计所需材料，x3 表示需要 3 份 -->
+        <view wx:if="{{tab === 'material'}}" class="summary-view">
+            <view class="summary-head">
+                <text class="summary-title">今日材料汇总</text>
+                <text class="summary-meta">{{materialSummaryLines.length}} 种材料</text>
+            </view>
+            <view wx:if="{{materialSummaryLines.length === 0}}" class="empty-hint">今日暂无待做材料</view>
+            <view wx:for="{{materialSummaryLines}}" wx:key="name" class="summary-row">
+                <text class="sum-name">{{item.name}}</text>
+                <text class="sum-qty">x{{item.quantity}}</text>
+            </view>
+            <view wx:if="{{materialSummaryLines.length > 0}}" class="material-tip">依据今日待做菜品统计，同一材料累加份数</view>
+        </view>
+
+        <!-- 菜品汇总视图 -->
+        <view wx:elif="{{tab === 'summary'}}" class="summary-view">
+            <view class="summary-head">
+                <text class="summary-title">今日待做清单</text>
+                <text class="summary-meta">{{pendingOrderCount}} 单 · {{todayTotalCount}} 份</text>
+            </view>
+            <view wx:if="{{summaryLines.length === 0}}" class="empty-hint">今日暂无订单</view>
+            <view wx:for="{{summaryLines}}" wx:key="dishId" class="summary-row">
+                <text class="sum-name">{{item.name}}</text>
+                <text class="sum-unit">{{item.unit}}</text>
+                <text class="sum-qty">×{{item.quantity}}</text>
+            </view>
+        </view>
+
+        <!-- 明细视图 -->
+        <view wx:else class="detail-view">
+            <view class="income-strip">
+                <text class="income-label">今日总收入</text>
+                <text class="income-value">¥{{todayTotalIncome}}</text>
+            </view>
+            <view wx:for="{{todayOrders}}" wx:key="id" class="order-card">
+                <view class="order-head">
+                    <view class="order-head-left">
+                        <text class="order-customer">{{item.customerName}}</text>
+                        <text class="order-time">{{item.timeText}}</text>
+                    </view>
+                    <view class="order-actions">
+                        <view wx:if="{{!item.allDone}}" class="order-finish" data-order-id="{{item.id}}" bindtap="completeOrder">完成整单</view>
+                        <text wx:else class="order-finished">整单已完成</text>
+                        <view class="order-delete" data-scope="today" data-id="{{item.id}}" bindtap="askDelete">删除</view>
+                    </view>
+                </view>
+                <view wx:for="{{item.items}}" wx:for-item="line" wx:for-index="lineIndex" wx:key="dishId" class="order-line {{line.done ? 'line-done' : ''}}">
+                    <text class="line-name">{{line.name}}</text>
+                    <text class="line-qty">×{{line.quantity}}</text>
+                    <text class="line-amt">¥{{line.amount}}</text>
+                    <view wx:if="{{!line.done}}" class="line-finish" data-order-id="{{item.id}}" data-line-index="{{lineIndex}}" bindtap="completeLine">完成</view>
+                    <text wx:else class="line-finished">已完成</text>
+                </view>
+                <view wx:if="{{item.note}}" class="order-note">备注：{{item.note}}</view>
+                <view class="order-total">合计 ¥{{item.total}}</view>
+            </view>
+            <view wx:if="{{todayOrders.length === 0}}" class="empty-hint">今日暂无订单</view>
+        </view>
+
+        <!-- 操作区：材料汇总底部为「复制菜品材料」，菜品汇总底部为「复制清单」，位置沿用原清空按钮 -->
+        <view wx:if="{{tab === 'material'}}" class="action-area">
+            <button class="ghost-btn clear-btn" disabled="{{materialSummaryLines.length === 0}}" bindtap="copyMaterials">复制菜品材料</button>
+        </view>
+        <view wx:elif="{{tab === 'summary'}}" class="action-area">
+            <button class="ghost-btn clear-btn" disabled="{{summaryLines.length === 0}}" bindtap="copySummary">复制清单</button>
+        </view>
+
+        <!-- 历史记录：仅订单明细展示，菜品汇总不显示 -->
+        <view wx:if="{{tab === 'detail'}}" class="history-section">
+            <view class="history-head">
+                <view class="history-head-left" bindtap="toggleHistory">
+                    <text class="history-title">历史订单（{{historyDays.length}} 天 / {{historyOrderCount}} 单）</text>
+                    <text class="history-toggle">{{showHistory ? '收起' : '展开'}}</text>
+                </view>
+                <view wx:if="{{historyDays.length > 0}}" class="history-clear" data-scope="allHistory" catchtap="askDelete">清空历史</view>
+            </view>
+            <view wx:if="{{showHistory}}">
+                <!-- 第一层：按天汇总，每天一条 -->
+                <block wx:if="{{!activeHistoryDay}}">
+                    <view wx:if="{{historyDays.length === 0}}" class="empty-hint">暂无历史订单</view>
+                    <view
+                        wx:for="{{historyDays}}"
+                        wx:key="key"
+                        class="history-day-row"
+                        data-key="{{item.key}}"
+                        bindtap="openHistoryDay"
+                    >
+                        <view class="hist-day-main">
+                            <text class="hist-date-wide">{{item.dateText}}</text>
+                            <text class="hist-go">›</text>
+                        </view>
+                        <view class="hist-day-sub">
+                            <text class="hist-count">{{item.orderCount}} 笔</text>
+                            <text class="hist-total">¥{{item.totalIncome}}</text>
+                            <view class="hist-delete" data-scope="day" data-day="{{item.key}}" catchtap="askDelete">删除</view>
+                        </view>
+                    </view>
+                </block>
+
+                <!-- 第二层：某一天的全部订单 -->
+                <block wx:elif="{{!activeHistoryOrder}}">
+                    <view class="history-nav">
+                        <text class="history-back" bindtap="backToHistoryDays">‹ 全部日期</text>
+                        <text class="history-nav-title">{{activeHistoryDay}}</text>
+                    </view>
+                    <view
+                        wx:for="{{activeDayOrders}}"
+                        wx:key="id"
+                        class="history-order-row"
+                        data-order-id="{{item.id}}"
+                        bindtap="openHistoryOrder"
+                    >
+                        <view class="hist-order-main">
+                            <text class="hist-customer">{{item.customerName}}</text>
+                            <text class="hist-time">{{item.timeText}}</text>
+                            <text class="hist-total">¥{{item.total}}</text>
+                        </view>
+                        <view class="hist-order-sub">
+                            <text class="hist-count">{{item.itemCount}} 份</text>
+                            <view class="hist-delete" data-scope="history" data-id="{{item.id}}" catchtap="askDelete">删除</view>
+                        </view>
+                    </view>
+                </block>
+
+                <!-- 第三层：单笔订单的点菜详情 -->
+                <block wx:else>
+                    <view class="history-nav">
+                        <text class="history-back" bindtap="backToHistoryOrders">‹ 返回当日订单</text>
+                        <text class="history-nav-title">{{activeHistoryOrder.dateText}}</text>
+                    </view>
+                    <view class="order-card history-detail-card">
+                        <view class="order-head">
+                            <view class="order-head-left">
+                                <text class="order-customer">{{activeHistoryOrder.customerName}}</text>
+                                <text class="order-time">{{activeHistoryOrder.dateText}}</text>
+                            </view>
+                            <text class="order-finished">历史订单</text>
+                        </view>
+                        <view class="history-detail-delete" data-scope="history" data-id="{{activeHistoryOrder.id}}" catchtap="askDelete">删除这一单</view>
+                        <view
+                            wx:for="{{activeHistoryOrder.items}}"
+                            wx:for-item="line"
+                            wx:for-index="lineIndex"
+                            wx:key="dishId"
+                            class="order-line"
+                        >
+                            <text class="line-name">{{line.name}}</text>
+                            <text class="line-qty">×{{line.quantity}}</text>
+                            <text class="line-amt">¥{{line.amount}}</text>
+                        </view>
+                        <view wx:if="{{activeHistoryOrder.note}}" class="order-note">备注：{{activeHistoryOrder.note}}</view>
+                        <view class="order-total">合计 ¥{{activeHistoryOrder.total}}</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+
+    <!-- 复制清单兜底：预览器不支持原生剪贴板时展示文本供长按复制 -->
+    <view wx:if="{{showClipboard}}" class="clipboard-mask" bindtap="closeClipboard">
+        <view class="clipboard-card" catchtap="noop">
+            <view class="clipboard-title">{{clipboardTitle}}</view>
+            <view class="clipboard-tip">长按下方文本即可复制</view>
+            <text class="clipboard-content" user-select="true">{{clipboardText}}</text>
+            <button class="primary-btn clipboard-close" bindtap="closeClipboard">关闭</button>
+        </view>
+    </view>
+
+    <!-- 删除确认弹层 -->
+    <view wx:if="{{showConfirm}}" class="confirm-mask" bindtap="closeConfirm">
+        <view class="confirm-card" catchtap="noop">
+            <text class="confirm-title">{{confirmTitle}}</text>
+            <text class="confirm-content">{{confirmContent}}</text>
+            <view class="confirm-actions">
+                <button class="confirm-cancel" disabled="{{confirmBusy}}" bindtap="closeConfirm">取消</button>
+                <button class="confirm-ok" disabled="{{confirmBusy}}" bindtap="confirmDelete">{{confirmBusy ? '删除中…' : '确认删除'}}</button>
+            </view>
+        </view>
+    </view>
+
+    <!-- 页面内提示，替代预览器不可用的 wx.showToast -->
+    <view wx:if="{{localToast}}" class="local-toast">{{localToast}}</view>
+</view>

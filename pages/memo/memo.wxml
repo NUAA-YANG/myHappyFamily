@@ -1,0 +1,28 @@
+<view class="page">
+    <view class="hero">
+        <text class="hero-kicker">MEMORIES</text>
+        <text class="hero-title">朝花夕拾</text>
+        <text class="hero-desc">把家里那些值得记住的日子，慢慢收好</text>
+    </view>
+
+    <view class="module-list">
+        <view
+            wx:for="{{modules}}"
+            wx:key="id"
+            class="module-card {{item.tone}}"
+            data-url="{{item.url}}"
+            bindtap="goTo"
+        >
+            <view class="module-icon">{{item.icon}}</view>
+            <view class="module-body">
+                <text class="module-name">{{item.name}}</text>
+                <text class="module-desc">{{item.desc}}</text>
+            </view>
+            <text class="module-arrow">›</text>
+        </view>
+    </view>
+
+    <view class="footer-note">
+        <text>日子很长，记得常回头看看</text>
+    </view>
+</view>

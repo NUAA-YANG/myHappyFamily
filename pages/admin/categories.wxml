@@ -1,0 +1,91 @@
+<view class="page">
+    <!-- 双 Tab：菜品类别 / 菜品材料，两套数据共用同一套列表与编辑能力 -->
+    <view class="tab-bar">
+        <view class="tab-item {{activeTab === 'cat' ? 'active' : ''}}" data-tab="cat" bindtap="switchTab">菜品类别</view>
+        <view class="tab-item {{activeTab === 'mat' ? 'active' : ''}}" data-tab="mat" bindtap="switchTab">菜品材料</view>
+    </view>
+
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else>
+        <!-- 菜品材料按五种类型分模块，切换后只显示当前类型的材料 -->
+        <view wx:if="{{activeTab === 'mat'}}" class="mat-type-bar">
+            <view
+                wx:for="{{materialTypes}}"
+                wx:key="*this"
+                class="mat-type-item {{activeMatType === item ? 'active' : ''}}"
+                data-type="{{item}}"
+                bindtap="switchMatType"
+            >{{item}}</view>
+        </view>
+        <view class="sort-tip">长按右侧手柄拖动可调整顺序，松手保存</view>
+        <view class="cat-list">
+            <view wx:for="{{list}}" wx:key="id" class="cat-row {{draggingId === item.id ? 'dragging' : ''}}">
+                <text class="cat-index">{{index + 1}}</text>
+                <text class="cat-name">{{item.name}}</text>
+                <view class="row-actions">
+                    <view class="mini-btn edit" aria-label="修改" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="openEdit">
+                        <view class="icon-pencil"></view>
+                    </view>
+                    <view class="mini-btn del" aria-label="删除" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="remove">
+                        <view class="icon-trash"></view>
+                    </view>
+                    <view class="drag-handle" aria-label="长按拖动排序" data-index="{{index}}" bindtouchstart="onDragStart" catchtouchmove="onDragMove" bindtouchend="onDragEnd" bindtouchcancel="onDragEnd">
+                        <view class="drag-bar"></view>
+                        <view class="drag-bar"></view>
+                        <view class="drag-bar"></view>
+                    </view>
+                </view>
+            </view>
+            <view wx:if="{{list.length === 0}}" class="empty-hint">{{activeTab === 'cat' ? '暂无类别' : '暂无「' + activeMatType + '」材料'}}，点击下方按钮新增</view>
+        </view>
+
+        <button class="primary-btn add-btn" bindtap="openAdd">{{activeTab === 'cat' ? '+ 新增类别' : '+ 新增' + activeMatType + '材料'}}</button>
+    </view>
+
+    <!-- 编辑弹层 -->
+    <view wx:if="{{showForm}}" class="mask" bindtap="closeForm"></view>
+    <view wx:if="{{showForm}}" class="form-modal">
+        <scroll-view scroll-y class="form-scroll">
+            <view class="sheet-title">{{editingId ? (activeTab === 'cat' ? '修改类别' : '修改材料') : (activeTab === 'cat' ? '新增类别' : '新增材料')}}</view>
+            <view class="form-row">
+                <text class="form-label">{{activeTab === 'cat' ? '类别名称' : '材料名称'}}</text>
+                <input class="form-input" placeholder="{{activeTab === 'cat' ? '如：蔬菜' : '如：青菜、猪肉、牛肉'}}" value="{{formName}}" bindinput="onNameInput" maxlength="20" />
+            </view>
+            <view wx:if="{{activeTab === 'mat'}}" class="form-row form-row-col">
+                <text class="form-label">所属类型</text>
+                <view class="mat-type-chips">
+                    <view
+                        wx:for="{{materialTypes}}"
+                        wx:key="*this"
+                        class="mat-type-chip {{formType === item ? 'selected' : ''}}"
+                        data-type="{{item}}"
+                        bindtap="pickFormType"
+                    >{{item}}</view>
+                </view>
+            </view>
+            <button class="primary-btn sheet-submit" disabled="{{saving}}" bindtap="save">
+                {{saving ? '保存中…' : '保存'}}
+            </button>
+        </scroll-view>
+    </view>
+
+    <!-- 删除确认弹层（页面内实现，不依赖原生 showModal） -->
+    <view wx:if="{{showDeleteConfirm}}" class="mask" bindtap="cancelRemove"></view>
+    <view wx:if="{{showDeleteConfirm}}" class="confirm-sheet">
+        <view class="confirm-title">{{activeTab === 'cat' ? '删除类别' : '删除材料'}}</view>
+        <view class="confirm-content">{{activeTab === 'cat' ? '确定删除「' + deleteName + '」吗？该类别下的菜品会失去分类。' : '确定删除「' + deleteName + '」吗？已选该材料的菜品会保留原有文字，不受影响。'}}</view>
+        <view class="confirm-actions">
+            <button class="confirm-btn cancel" bindtap="cancelRemove">取消</button>
+            <button class="confirm-btn danger" disabled="{{removing}}" bindtap="confirmRemove">{{removing ? '删除中…' : '删除'}}</button>
+        </view>
+    </view>
+
+    <view wx:if="{{toastText}}" class="custom-toast">{{toastText}}</view>
+</view>
