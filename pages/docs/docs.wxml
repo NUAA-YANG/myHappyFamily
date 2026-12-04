@@ -1,0 +1,94 @@
+<view class="page">
+    <view class="intro">
+        <text class="intro-title">我的欢乐小家庭</text>
+        <text class="intro-desc">一款家用微信小程序，把「点餐」和「家庭生活记录」放在一起：家人可以在家点菜、查看订单与评论，也可以把出游的点滴记录下来，形成一本属于自己家庭的时光册。</text>
+    </view>
+
+    <view class="section">
+        <view class="section-head"><view class="section-dot family"></view><text class="section-title">家庭</text></view>
+        <view class="item">
+            <text class="item-title">创建家庭</text>
+            <text class="item-desc">填写家庭名称，系统生成 8 位数字家庭 ID，创建者自动成为管理员。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">加入家庭（管理员审批制）</text>
+            <text class="item-desc">输入家庭名称 + 8 位 ID 提交申请；管理员在「待审批申请」里看到申请人的昵称与用户 ID，通过后才正式加入，也可拒绝。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">成员管理</text>
+            <text class="item-desc">管理员可设置成员身份（管理员/普通用户）、移出成员；最后一名管理员不可降级或移出，无其他成员时可删除家庭。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">复制家庭信息</text>
+            <text class="item-desc">卡片右上角一键复制「家庭名称 + 家庭 ID」，方便发给家人加入。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">我的申请</text>
+            <text class="item-desc">申请人可随时查看自己提交的申请状态（待审批 / 已通过 / 未通过）。</text>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="section-head"><view class="section-dot dish"></view><text class="section-title">贤哥江西小炒（点餐）</text></view>
+        <view class="item">
+            <text class="item-title">点菜</text>
+            <text class="item-desc">按类别浏览菜品，顶部搜索，分类侧边联动，详情多图轮播，购物车选菜、填写备注后提交。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">美食日历</text>
+            <text class="item-desc">有订单的日期带标记，点击可跳转到当天的订单历史。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">订单历史</text>
+            <text class="item-desc">按天汇总，可修改备注，支持文字 + 最多 3 张图的评论。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">管理后台</text>
+            <text class="item-desc">菜品类别与菜品材料管理（新增/编辑/删除/长按拖拽排序）、菜品增删改查（类别单选、材料五类多选、最多 3 张图）。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">订单管理</text>
+            <text class="item-desc">材料汇总、菜品汇总、订单明细，一键复制清单；历史按天汇总与删除。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">菜品统计</text>
+            <text class="item-desc">按日期范围查询，按数量降序展示。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">我的反馈</text>
+            <text class="item-desc">头像菜单进入，底部悬浮「我要反馈」弹窗提交，最新反馈排在第一条。</text>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="section-head"><view class="section-dot memo"></view><text class="section-title">朝花夕拾（生活记录）</text></view>
+        <view class="item">
+            <text class="item-title">时光记录</text>
+            <text class="item-desc">小红书风格双列瀑布流，支持搜索（关键词 + 日期）、新增/编辑/删除。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">详情与评论</text>
+            <text class="item-desc">多图轮播（滑动后停止自动播放）、点击全屏看大图；详情内可留言、可回复，昵称本地记忆。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">时光总览</text>
+            <text class="item-desc">把时光记录按日期分组汇总，形成家庭的时间线。</text>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="section-head"><view class="section-dot user"></view><text class="section-title">登录与账号</text></view>
+        <view class="item">
+            <text class="item-title">登录</text>
+            <text class="item-desc">右上角微信头像 + 昵称登录，点击头像展开菜单：用户 ID、复制用户 ID、我的家庭、我的反馈、退出登录。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">用户 ID</text>
+            <text class="item-desc">登录时生成 8 位随机用户 ID，家庭成员与审批以该 ID 为身份依据。</text>
+        </view>
+        <view class="item">
+            <text class="item-title">家庭数据隔离</text>
+            <text class="item-desc">不同家庭之间数据互相隔离：没有家庭时看不到任何业务数据，也无法新增；只有同家庭成员之间才能互相看到数据。</text>
+        </view>
+    </view>
+</view>

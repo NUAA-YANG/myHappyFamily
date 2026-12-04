@@ -20,6 +20,19 @@
     right: 32rpx;
     top: 24rpx;
     z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+}
+
+.docs-entry {
+    padding: 12rpx 24rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.86);
+    color: #7a2318;
+    font-size: 25rpx;
+    font-weight: 600;
+    box-shadow: 0 4rpx 16rpx rgba(138, 84, 42, 0.12);
 }
 
 .login-entry {

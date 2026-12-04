@@ -161,6 +161,11 @@ Page({
         wx.navigateTo({ url: '/pages/admin/feedback/feedback' });
     },
 
+    goDocs() {
+        this.setData({ showUserMenu: false });
+        wx.navigateTo({ url: '/pages/docs/docs' });
+    },
+
     confirmLogout() {
         this.setData({ showUserMenu: false, showLogoutConfirm: true });
     },

@@ -4,6 +4,7 @@
 
     <!-- 右上角登录 / 用户信息 -->
     <view class="auth-corner">
+        <view class="docs-entry" bindtap="goDocs">文档</view>
         <view wx:if="{{!isLoggedIn}}" class="login-entry" bindtap="openLogin">登录</view>
         <view wx:else class="user-entry {{showUserMenu ? 'expanded' : ''}}" bindtap="toggleUserMenu">
             <image wx:if="{{userAvatar}}" class="user-avatar" src="{{userAvatar}}" mode="aspectFill"></image>
