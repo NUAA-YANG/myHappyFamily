@@ -1,58 +1,108 @@
 <view class="page">
     <view wx:if="{{viewState === 'loading'}}" class="state-box">
-        <text class="state-text">正在加载游玩记录…</text>
+        <text class="state-text">正在加载时光记录…</text>
     </view>
     <view wx:elif="{{viewState === 'error'}}" class="state-box">
         <text class="state-text">加载失败：{{errorMsg}}</text>
         <button class="primary-btn" bindtap="loadData">重新加载</button>
     </view>
 
-    <!-- 列表 -->
-    <view wx:else class="list-view">
-        <view class="list-head">
-            <text class="list-title">游玩记录（{{allList.length}}）</text>
-            <view class="add-btn" bindtap="openAdd">+ 新增</view>
-        </view>
-        <view class="filter-row">
-            <picker mode="date" value="{{filterDate}}" end="2099-12-31" bindchange="onFilterDateChange">
-                <view class="filter-picker {{filterDate ? '' : 'ph'}}">{{filterDate || '按日期查询'}}</view>
-            </picker>
-            <view class="filter-btn" bindtap="applyFilter">查询</view>
-            <view wx:if="{{filterDate}}" class="filter-clear" bindtap="clearFilter">全部</view>
-        </view>
-        <view wx:if="{{list.length === 0}}" class="empty-hint">{{filterDate ? '这一天没有游玩记录' : '暂无游玩记录，点右上角新增一条吧'}}</view>
-        <view wx:for="{{list}}" wx:key="id" class="record-card" data-id="{{item.id}}" bindtap="openDetail">
-            <view wx:if="{{item.images.length > 0}}" class="card-cover">
-                <image class="cover-img" src="{{item.images[0]}}" mode="aspectFill"></image>
-                <view wx:if="{{item.images.length > 1}}" class="cover-count">{{item.images.length}} 张</view>
+    <view wx:else class="feed-view">
+        <!-- 顶部品牌栏：标题 + 小字 + 装饰线 -->
+        <view class="feed-header">
+            <view class="header-kicker">MEMORY NOTE</view>
+            <view class="brand-row">
+                <text class="brand-name">时光记录</text>
+                <text class="brand-sub">把走过的路，过成故事</text>
             </view>
-            <view class="card-body">
-                <text class="card-title">{{item.titleText}}</text>
-                <view class="card-meta">
-                    <text class="meta-date">{{item.dateText}}</text>
-                    <text wx:if="{{item.location}}" class="meta-companion">{{item.location}}</text>
-                    <text wx:if="{{item.companions}}" class="meta-companion">同行：{{item.companions}}</text>
+        </view>
+
+        <!-- 高级搜索：关键词 + 日期，同一行 -->
+        <view class="search-area">
+            <view class="search-row">
+                <view class="search-box">
+                    <text class="search-icon">⌕</text>
+                    <input class="search-input" placeholder="搜标题或地点，如：青山湖" value="{{searchKeyword}}" bindinput="onSearchInput" bindconfirm="doSearch" confirm-type="search" />
+                    <view wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearKeyword">×</view>
                 </view>
-                <text wx:if="{{item.content}}" class="card-content">{{item.content}}</text>
-            </view>
-            <view class="card-actions">
-                <text class="icon-btn edit" catchtap="openEdit" data-id="{{item.id}}">✏️</text>
-                <text class="icon-btn del" catchtap="askDelete" data-id="{{item.id}}">🗑️</text>
+                <picker mode="date" value="{{filterDate}}" end="2099-12-31" bindchange="onFilterDateChange">
+                    <view class="date-chip {{filterDate ? 'active' : ''}}">🗓 {{filterDate || '日期'}}</view>
+                </picker>
+                <view class="reset-chip" bindtap="clearFilter">重置</view>
             </view>
         </view>
+
+        <view wx:if="{{list.length === 0}}" class="empty-hint">{{(filterDate || searchKeyword) ? '没有找到符合条件的时光记录' : '还没有时光记录，点右下角 + 记一段吧'}}</view>
+
+        <!-- 双列瀑布流笔记 -->
+        <view wx:else class="waterfall">
+            <view class="water-col">
+                <view wx:for="{{leftList}}" wx:key="id" class="note-card" data-id="{{item.id}}" bindtap="openDetail">
+                    <view class="note-cover" style="height: {{item.coverHeight}}rpx;">
+                        <image wx:if="{{item.hasCover}}" class="cover-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load></image>
+                        <view wx:else class="cover-ph">❖</view>
+                        <view wx:if="{{item.images.length > 1}}" class="cover-count">{{item.images.length}} 图</view>
+                        <view class="card-actions">
+                            <view class="icon-btn edit" catchtap="openEdit" data-id="{{item.id}}">✎</view>
+                            <view class="icon-btn del" catchtap="askDelete" data-id="{{item.id}}"></view>
+                        </view>
+                    </view>
+                    <view class="note-body">
+                        <text class="note-title">{{item.titleText}}</text>
+                        <view class="note-meta">
+                            <view class="avatar">{{item.initial}}</view>
+                            <text class="author">{{item.companions || '家人'}}</text>
+                        </view>
+                        <view class="note-foot">
+                            <text class="note-date">{{item.dateText}}</text>
+                            <text wx:if="{{item.location}}" class="note-location">{{item.location}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="water-col">
+                <view wx:for="{{rightList}}" wx:key="id" class="note-card" data-id="{{item.id}}" bindtap="openDetail">
+                    <view class="note-cover" style="height: {{item.coverHeight}}rpx;">
+                        <image wx:if="{{item.hasCover}}" class="cover-img" src="{{item.images[0]}}" mode="aspectFill" lazy-load></image>
+                        <view wx:else class="cover-ph">❖</view>
+                        <view wx:if="{{item.images.length > 1}}" class="cover-count">{{item.images.length}} 图</view>
+                        <view class="card-actions">
+                            <view class="icon-btn edit" catchtap="openEdit" data-id="{{item.id}}">✎</view>
+                            <view class="icon-btn del" catchtap="askDelete" data-id="{{item.id}}"></view>
+                        </view>
+                    </view>
+                    <view class="note-body">
+                        <text class="note-title">{{item.titleText}}</text>
+                        <view class="note-meta">
+                            <view class="avatar">{{item.initial}}</view>
+                            <text class="author">{{item.companions || '家人'}}</text>
+                        </view>
+                        <view class="note-foot">
+                            <text class="note-date">{{item.dateText}}</text>
+                            <text wx:if="{{item.location}}" class="note-location">{{item.location}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="bottom-note">— 每一段，都是家里的好日子 —</view>
     </view>
 
-    <!-- 新增 / 编辑表单：居中悬浮框，与菜品管理一致 -->
+    <!-- 悬浮发布按钮 -->
+    <view wx:if="{{viewState === 'ready'}}" class="fab" bindtap="openAdd">＋</view>
+
+    <!-- 新增 / 编辑表单：居中悬浮框 -->
     <view wx:if="{{showForm}}" class="mask" bindtap="closeForm"></view>
     <view wx:if="{{showForm}}" class="form-modal" style="height: {{formModalHeight}}px;">
         <view class="form-scroll">
             <view class="sheet-head">
-                <text class="sheet-title">{{editingId ? '编辑游玩记录' : '新增游玩记录'}}</text>
+                <text class="sheet-title">{{editingId ? '编辑时光记录' : '新增时光记录'}}</text>
                 <text class="sheet-close" catchtap="closeForm">×</text>
             </view>
             <view class="form-block">
                 <text class="block-label">标题</text>
-                <input class="form-input" placeholder="给这次游玩起个名字" value="{{form.title}}" bindinput="onFieldInput" data-field="title" maxlength="60" />
+                <input class="form-input" placeholder="给这段时光起个名字" value="{{form.title}}" bindinput="onFieldInput" data-field="title" maxlength="60" />
             </view>
             <view class="form-block">
                 <text class="block-label">同行人</text>
@@ -97,9 +147,14 @@
     <view wx:if="{{showDetail}}" class="detail-modal" style="height: {{modalHeight}}px;">
         <view class="modal-close" bindtap="closeDetail">×</view>
         <view class="modal-scroll">
-            <view class="detail-image-wrap" bindtouchstart="onCarouselTouchStart" bindtouchend="onCarouselTouchEnd">
-                <image wx:if="{{detailCurrentImage}}" class="detail-image" src="{{detailCurrentImage}}" mode="widthFix"></image>
+            <!-- 隐藏测量：取所有图片中最大宽高比决定容器高度 -->
+            <view class="measure-box">
+                <image wx:for="{{detailImages}}" wx:key="*this" src="{{item}}" data-index="{{index}}" bindload="onCarouselImageLoad" mode="aspectFit"></image>
+            </view>
+            <view class="detail-image-wrap" style="height: {{carouselImageHeight}}rpx;" bindtouchstart="onCarouselTouchStart" bindtouchend="onCarouselTouchEnd">
+                <image wx:if="{{detailCurrentImage}}" class="detail-image" src="{{detailCurrentImage}}" mode="aspectFit" bindtap="openImagePreview" data-src="{{detailCurrentImage}}"></image>
                 <view wx:else class="detail-image detail-image-ph">❖</view>
+                <view wx:if="{{detailCurrentImage}}" class="image-zoom-tip" bindtap="openImagePreview" data-src="{{detailCurrentImage}}">🔍 点击查看大图</view>
             </view>
             <view wx:if="{{detailImages.length > 1}}" class="modal-dots">
                 <view wx:for="{{detailImages}}" wx:key="*this" class="modal-dot {{index === detailImageIndex ? 'active' : ''}}"></view>
@@ -113,6 +168,38 @@
                     <text class="detail-label">游玩内容</text>
                     <text class="detail-text">{{detailItem.content}}</text>
                 </view>
+
+                <!-- 评论区 -->
+                <view class="detail-comments">
+                    <view class="comments-head">
+                        <text class="comments-title">评论（{{commentGroups[detailItem.id] ? commentGroups[detailItem.id].length : 0}}）</text>
+                    </view>
+
+                    <view wx:if="{{!commentGroups[detailItem.id] || commentGroups[detailItem.id].length === 0}}" class="comments-empty">还没有评论，来说说这一段吧</view>
+
+                    <view wx:for="{{commentGroups[detailItem.id]}}" wx:key="id" class="comment-row {{item.parentId ? 'is-reply' : ''}}">
+                        <view class="comment-avatar">{{item.nickname ? item.nickname.charAt(0) : '家'}}</view>
+                        <view class="comment-main">
+                            <view class="comment-meta">
+                                <text class="comment-author">{{item.nickname || '家人'}}</text>
+                                <text class="comment-time">{{item.timeText}}</text>
+                            </view>
+                            <text class="comment-text">{{item.content}}</text>
+                            <text class="comment-reply" data-id="{{item.id}}" bindtap="replyComment">回复</text>
+                        </view>
+                    </view>
+
+                    <!-- 写评论 -->
+                    <view class="comment-form">
+                        <view wx:if="{{replyTo}}" class="reply-bar">
+                            <text>正在回复 @{{replyTo.nickname}}</text>
+                            <text class="reply-cancel" bindtap="cancelReply">取消</text>
+                        </view>
+                        <input class="comment-nickname" placeholder="你的昵称（记住，下次免填）" value="{{commentNickname}}" bindinput="onCommentNicknameInput" maxlength="20" />
+                        <textarea class="comment-textarea" placeholder="{{replyTo ? '回复这句话…' : '说说你的感受…'}}" value="{{commentText}}" bindinput="onCommentTextInput" maxlength="300"></textarea>
+                        <view class="comment-submit" bindtap="submitComment">{{submittingComment ? '提交中…' : '发表评论'}}</view>
+                    </view>
+                </view>
             </view>
         </view>
     </view>
@@ -120,12 +207,21 @@
     <!-- 删除确认 -->
     <view wx:if="{{showConfirm}}" class="confirm-mask" bindtap="cancelDelete"></view>
     <view wx:if="{{showConfirm}}" class="confirm-card">
-        <view class="confirm-title">删除游玩记录</view>
+        <view class="confirm-title">删除时光记录</view>
         <view class="confirm-content">确定删除「{{deleteTarget.titleText}}」吗？删除后不可恢复。</view>
         <view class="confirm-actions">
             <view class="confirm-cancel" bindtap="cancelDelete">取消</view>
             <view class="confirm-ok" bindtap="confirmDelete">{{deleting ? '删除中…' : '删除'}}</view>
         </view>
+    </view>
+
+    <!-- 点图放大：全屏查看，左右滑动切换 -->
+    <view wx:if="{{showImagePreview}}" class="img-preview-mask" bindtap="closeImagePreview" bindtouchstart="onPreviewTouchStart" bindtouchend="onPreviewTouchEnd">
+        <image class="img-preview-photo" src="{{previewImages[previewIndex]}}" mode="widthFix" catchtap="previewNoop"></image>
+        <view wx:if="{{previewImages.length > 1}}" class="img-preview-count" catchtap="previewNoop">{{previewIndex + 1}} / {{previewImages.length}}</view>
+        <view wx:if="{{previewImages.length > 1}}" class="img-prev" catchtap="previewPrev">‹</view>
+        <view wx:if="{{previewImages.length > 1}}" class="img-next" catchtap="previewNext">›</view>
+        <view class="img-preview-close" catchtap="closeImagePreview">×</view>
     </view>
 
     <view wx:if="{{toast}}" class="local-toast" bindtap="noop">{{toast}}</view>

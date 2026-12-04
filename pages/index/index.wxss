@@ -68,10 +68,6 @@
     background: #fbe9e7;
 }
 
-.entry-card.feedback .entry-icon {
-    background: #fdf0e3;
-}
-
 .entry-body {
     display: flex;
     flex: 1;

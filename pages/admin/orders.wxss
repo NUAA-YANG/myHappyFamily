@@ -556,12 +556,23 @@
 
 .confirm-cancel,
 .confirm-ok {
+    box-sizing: border-box;
+    display: flex;
     flex: 1;
     margin: 0;
-    padding: 20rpx 0;
+    padding: 0;
+    height: 76rpx;
+    align-items: center;
+    justify-content: center;
     border-radius: 14rpx;
     font-size: 28rpx;
     line-height: 1.4;
+    text-align: center;
+}
+
+.confirm-cancel::after,
+.confirm-ok::after {
+    border: none;
 }
 
 .confirm-cancel {

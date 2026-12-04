@@ -33,14 +33,6 @@
             <text class="entry-arrow">›</text>
         </view>
 
-        <view class="entry-card feedback" data-url="/pages/customer/feedback/feedback" bindtap="goTo">
-            <view class="entry-icon">✎</view>
-            <view class="entry-body">
-                <text class="entry-title">我要反馈</text>
-                <text class="entry-desc">菜品建议、口味想法或遇到的问题</text>
-            </view>
-            <text class="entry-arrow">›</text>
-        </view>
     </view>
 
     <view class="footer-note">

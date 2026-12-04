@@ -147,9 +147,13 @@
     <view wx:if="{{showDishModal}}" class="dish-modal" style="height: {{modalHeight}}px;">
         <view class="modal-close" bindtap="closeDishModal">×</view>
         <view class="modal-scroll">
-            <view class="modal-image-wrap" bindtouchstart="onModalImgTouchStart" bindtouchend="onModalImgTouchEnd">
-                <image wx:if="{{modalCurrentImage}}" class="modal-image" src="{{modalCurrentImage}}" mode="widthFix"></image>
+            <view class="measure-box">
+                <image wx:for="{{modalImages}}" wx:key="*this" src="{{item}}" data-index="{{index}}" bindload="onCarouselImageLoad" mode="aspectFit"></image>
+            </view>
+            <view class="modal-image-wrap" style="height: {{carouselImageHeight}}rpx;" bindtouchstart="onModalImgTouchStart" bindtouchend="onModalImgTouchEnd">
+                <image wx:if="{{modalCurrentImage}}" class="modal-image" src="{{modalCurrentImage}}" mode="aspectFit" bindtap="openDishImagePreview" data-src="{{modalCurrentImage}}"></image>
                 <view wx:else class="modal-image modal-image-ph">🥘</view>
+                <view wx:if="{{modalCurrentImage}}" class="image-zoom-tip" bindtap="openDishImagePreview" data-src="{{modalCurrentImage}}">🔍 点击查看大图</view>
             </view>
             <view wx:if="{{modalImages.length > 1}}" class="modal-dots">
                 <view
@@ -180,6 +184,15 @@
             </view>
             <view class="modal-done" bindtap="closeDishModal">完成</view>
         </view>
+    </view>
+
+    <!-- 点图放大：全屏查看，左右滑动切换 -->
+    <view wx:if="{{showImagePreview}}" class="img-preview-mask" bindtap="closeImagePreview" bindtouchstart="onPreviewTouchStart" bindtouchend="onPreviewTouchEnd">
+        <image class="img-preview-photo" src="{{previewImages[previewIndex]}}" mode="widthFix" catchtap="previewNoop"></image>
+        <view wx:if="{{previewImages.length > 1}}" class="img-preview-count" catchtap="previewNoop">{{previewIndex + 1}} / {{previewImages.length}}</view>
+        <view wx:if="{{previewImages.length > 1}}" class="img-prev" catchtap="previewPrev">‹</view>
+        <view wx:if="{{previewImages.length > 1}}" class="img-next" catchtap="previewNext">›</view>
+        <view class="img-preview-close" catchtap="closeImagePreview">×</view>
     </view>
 
     <!-- 通用提示：姓名未填 / 提交成功，5 秒自动关闭，点遮罩可提前关闭 -->

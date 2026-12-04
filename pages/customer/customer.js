@@ -1,12 +1,13 @@
 const { categories, dishes, orders } = require('../../utils/store');
 const { buildGroups } = require('../../utils/dish-groups');
 const historyIcon = require('../../utils/history-icon');
+const { imagePreviewMethods, imageMeasureMethods } = require('../../utils/memo-common');
 
 // 点菜草稿：购物车 + 备注，存本机缓存，未下单前退出再进可恢复
 const CART_KEY = 'xiange_customer_cart';
 const NOTE_KEY = 'xiange_customer_note';
 
-Page({
+Page(Object.assign({}, imageMeasureMethods, imagePreviewMethods, {
     data: {
         viewState: 'loading',
         errorMsg: '',
@@ -41,6 +42,11 @@ Page({
         modalImageIndex: 0,
         modalCurrentImage: '',
         modalHeight: 560,
+        showImagePreview: false,
+        previewImages: [],
+        previewIndex: 0,
+        carouselImageSizes: {},
+        carouselImageHeight: 480,
         historyIcon: historyIcon,
     },
 
@@ -302,7 +308,10 @@ Page({
                 description: dish.description || '',
                 quantity: this.data.cart[dish.id] || 0,
             },
-        }, this.startModalAutoPlay.bind(this));
+        }, function () {
+            this._modalStopped = false;
+            this.startModalAutoPlay();
+        }.bind(this));
     },
 
     closeDishModal() {
@@ -313,6 +322,7 @@ Page({
     // 多张图片每 3 秒自动切换到下一张，首尾循环
     startModalAutoPlay() {
         this.stopModalAutoPlay();
+        if (this._modalStopped) return;
         const images = this.data.modalImages || [];
         if (images.length <= 1) return;
         const self = this;
@@ -345,7 +355,6 @@ Page({
             modalImageIndex: next,
             modalCurrentImage: images[next] || '',
         });
-        this.startModalAutoPlay();
     },
 
     onModalImgTouchStart(event) {
@@ -365,6 +374,9 @@ Page({
         this._modalTouchX = undefined;
         this._modalTouchY = undefined;
         if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+        // 用户手动滑动后停止自动轮播
+        this._modalStopped = true;
+        this.stopModalAutoPlay();
         this.setModalImage(this.data.modalImageIndex + (dx < 0 ? 1 : -1));
     },
 
@@ -573,4 +585,18 @@ Page({
     goHome() {
         wx.navigateBack({ delta: 1 });
     },
-});
+
+    // 菜品详情点图放大：把当前轮播图交给公共看图层
+    openDishImagePreview(event) {
+        const src = event && event.currentTarget && event.currentTarget.dataset.src;
+        const images = this.data.modalImages || [];
+        if (!src && !images.length) return;
+        const current = src ? images.indexOf(src) : this.data.modalImageIndex;
+        this.setData({
+            showImagePreview: true,
+            previewImages: images,
+            previewIndex: current >= 0 ? current : 0,
+            previewStartX: undefined,
+        });
+    },
+}));

@@ -1,6 +1,6 @@
 <view class="page">
     <view wx:if="{{viewState === 'loading'}}" class="state-box">
-        <text class="state-text">正在汇总欢乐时光…</text>
+        <text class="state-text">正在汇总时光记录…</text>
     </view>
     <view wx:elif="{{viewState === 'error'}}" class="state-box">
         <text class="state-text">加载失败：{{errorMsg}}</text>
@@ -9,16 +9,14 @@
     <view wx:else class="timeline-view">
         <view class="head-block">
             <text class="head-title">时光总览</text>
-            <text class="head-sub">共 {{totalCount}} 条记录，散落在 {{days.length}} 个日子里</text>
+            <text class="head-sub">共 {{totalCount}} 段时光，散落在 {{days.length}} 个日子里</text>
         </view>
 
         <view class="quick-row">
-            <view class="quick-item" data-url="/pages/memo/outings/outings" bindtap="goModule">+ 游玩</view>
-            <view class="quick-item" data-url="/pages/memo/foodies/foodies" bindtap="goModule">+ 探店</view>
-            <view class="quick-item" data-url="/pages/memo/tickets/tickets" bindtap="goModule">+ 车票</view>
+            <view class="quick-item" data-url="/pages/memo/outings/outings" bindtap="goModule">+ 记一段时光</view>
         </view>
 
-        <view wx:if="{{days.length === 0}}" class="empty-hint">还没有记录，去下面三个模块添一条吧</view>
+        <view wx:if="{{days.length === 0}}" class="empty-hint">还没有时光记录，点上方按钮添一条吧</view>
 
         <view wx:for="{{days}}" wx:key="key" class="day-group">
             <view class="day-head">
@@ -26,11 +24,13 @@
                 <text class="day-count">{{item.count}} 条</text>
             </view>
             <view wx:for="{{item.items}}" wx:for-item="rec" wx:key="id" class="rec-row" data-id="{{rec.id}}" data-kind="{{rec.kind}}" bindtap="openDetail">
-                <view class="rec-kind kind-{{rec.kind}}">{{rec.kindName}}</view>
+                <view wx:if="{{rec.images.length > 0}}" class="rec-cover">
+                    <image class="rec-cover-img" src="{{rec.images[0]}}" mode="aspectFill"></image>
+                </view>
+                <view wx:else class="rec-cover rec-cover-ph">❖</view>
                 <view class="rec-body">
                     <view class="rec-title-row">
                         <text class="rec-title">{{rec.title}}</text>
-                        <text wx:if="{{rec.amountText}}" class="rec-amount">{{rec.amountText}}</text>
                     </view>
                     <text wx:if="{{rec.sub}}" class="rec-sub">{{rec.sub}}</text>
                 </view>
@@ -39,7 +39,7 @@
             </view>
         </view>
 
-        <view class="bottom-note">每一条，都是家里的一段好日子</view>
+        <view class="bottom-note">每一段，都是家里的好日子</view>
     </view>
 
     <!-- 详情弹窗 -->
@@ -58,14 +58,10 @@
                 <view class="detail-kind kind-{{detailItem.kind}}">{{detailItem.kindName}}</view>
                 <view class="detail-title-row">
                     <text class="detail-title">{{detailItem.title}}</text>
-                    <text wx:if="{{detailItem.amountText}}" class="detail-amount">{{detailItem.amountText}}</text>
                 </view>
                 <view class="detail-line"><text class="detail-label">日期</text><text class="detail-value">{{detailItem.date || '未填日期'}}</text></view>
-                <view wx:if="{{detailItem.kind === 'outing' && detailItem.companions}}" class="detail-line"><text class="detail-label">同行人</text><text class="detail-value">{{detailItem.companions}}</text></view>
-                <view wx:if="{{detailItem.kind === 'outing' && detailItem.location}}" class="detail-line"><text class="detail-label">游玩地点</text><text class="detail-value">{{detailItem.location}}</text></view>
-                <view wx:if="{{detailItem.kind === 'foodie' && detailItem.spender}}" class="detail-line"><text class="detail-label">消费人</text><text class="detail-value">{{detailItem.spender}}</text></view>
-                <view wx:if="{{detailItem.kind === 'foodie' && detailItem.recommended}}" class="detail-line"><text class="detail-label">推荐菜品</text><text class="detail-value">{{detailItem.recommended}}</text></view>
-                <view wx:if="{{detailItem.kind === 'ticket' && detailItem.transport}}" class="detail-line"><text class="detail-label">出行方式</text><text class="detail-value">{{detailItem.transport}}</text></view>
+                <view wx:if="{{detailItem.companions}}" class="detail-line"><text class="detail-label">同行人</text><text class="detail-value">{{detailItem.companions}}</text></view>
+                <view wx:if="{{detailItem.location}}" class="detail-line"><text class="detail-label">游玩地点</text><text class="detail-value">{{detailItem.location}}</text></view>
                 <view wx:if="{{detailItem.content}}" class="detail-section">
                     <text class="detail-label">内容</text>
                     <text class="detail-text">{{detailItem.content}}</text>

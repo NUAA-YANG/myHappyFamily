@@ -69,11 +69,6 @@
     color: #2e7d32;
 }
 
-.menu-icon.feedback {
-    background: #eef3fb;
-    color: #2f5b9e;
-}
-
 .order-card {
     position: relative;
 }

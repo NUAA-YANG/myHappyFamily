@@ -72,6 +72,7 @@ const carouselMethods = {
     openCarousel(images) {
         const list = Array.isArray(images) ? images.slice() : [];
         this.stopCarousel();
+        this._carouselStopped = false;
         this.setData({
             detailImages: list,
             detailImageIndex: 0,
@@ -81,6 +82,7 @@ const carouselMethods = {
 
     startCarousel() {
         this.stopCarousel();
+        if (this._carouselStopped) return;
         const images = this.data.detailImages || [];
         if (images.length <= 1) return;
         const self = this;
@@ -105,7 +107,7 @@ const carouselMethods = {
         const images = this.data.detailImages || [];
         if (images.length <= 1) return;
         const next = (index + images.length) % images.length;
-        this.setData({ detailImageIndex: next, detailCurrentImage: images[next] || '' }, this.startCarousel.bind(this));
+        this.setData({ detailImageIndex: next, detailCurrentImage: images[next] || '' });
     },
 
     onCarouselTouchStart(event) {
@@ -121,7 +123,86 @@ const carouselMethods = {
         const dx = endX - this._carouselStartX;
         this._carouselStartX = undefined;
         if (Math.abs(dx) < 40) return;
+        // 用户手动滑动后停止自动轮播，之后只手动切换
+        this._carouselStopped = true;
+        this.stopCarousel();
         this.setCarouselImage(this.data.detailImageIndex + (dx < 0 ? 1 : -1));
+    },
+};
+
+// 详情图片容器：用隐藏图片实测每张宽高比，取最大值决定容器高度；
+// 容器宽约 600rpx，高度按最大比例换算并限制在 360~720rpx，避免弹窗被撑爆
+const imageMeasureMethods = {
+    onCarouselImageLoad(event) {
+        const index = Number(event.currentTarget.dataset.index);
+        const info = event.detail || {};
+        if (!info.width || !info.height || isNaN(index)) return;
+        const sizes = Object.assign({}, this.data.carouselImageSizes || {});
+        sizes[index] = Number(info.height) / Number(info.width);
+        let maxRatio = 0;
+        Object.keys(sizes).forEach(function (k) {
+            const r = Number(sizes[k]);
+            if (r > maxRatio) maxRatio = r;
+        });
+        if (!maxRatio) return;
+        let height = Math.round(600 * maxRatio);
+        height = Math.max(360, Math.min(720, height));
+        const patch = { carouselImageSizes: sizes };
+        if (this.data.carouselImageHeight !== height) patch.carouselImageHeight = height;
+        this.setData(patch);
+    },
+};
+
+// 详情页点图放大查看：页面内全屏，支持左右切换与计数（兼容预览器）
+const imagePreviewMethods = {
+    openImagePreview(event) {
+        const src = event && event.currentTarget && event.currentTarget.dataset.src;
+        const images = this.data.detailImages || [];
+        if (!src && !images.length) return;
+        const current = src ? images.indexOf(src) : 0;
+        this.setData({
+            showImagePreview: true,
+            previewImages: images,
+            previewIndex: current >= 0 ? current : 0,
+            previewStartX: undefined,
+        });
+    },
+
+    closeImagePreview() {
+        this.setData({ showImagePreview: false });
+    },
+
+    previewNoop() {},
+
+    onPreviewTouchStart(event) {
+        const touch = event && event.touches && event.touches[0];
+        if (!touch) return;
+        this._previewStartX = touch.clientX;
+    },
+
+    onPreviewTouchEnd(event) {
+        if (this._previewStartX === undefined) return;
+        const touch = event && event.changedTouches && event.changedTouches[0];
+        const endX = touch ? touch.clientX : this._previewStartX;
+        const dx = endX - this._previewStartX;
+        this._previewStartX = undefined;
+        if (Math.abs(dx) < 40) return;
+        this.switchPreview(dx < 0 ? 1 : -1);
+    },
+
+    switchPreview(step) {
+        const images = this.data.previewImages || [];
+        if (images.length <= 1) return;
+        const next = (this.data.previewIndex + step + images.length) % images.length;
+        this.setData({ previewIndex: next });
+    },
+
+    previewPrev() {
+        this.switchPreview(-1);
+    },
+
+    previewNext() {
+        this.switchPreview(1);
     },
 };
 
@@ -294,5 +375,7 @@ module.exports = {
     formatDateTime: formatDateTime,
     pickImages: pickImages,
     carouselMethods: carouselMethods,
+    imageMeasureMethods: imageMeasureMethods,
+    imagePreviewMethods: imagePreviewMethods,
     recordMethods: recordMethods,
 };

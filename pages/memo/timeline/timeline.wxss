@@ -69,23 +69,26 @@
     border-bottom: 2rpx solid #f6ece4;
 }
 
-.rec-kind {
-    padding: 8rpx 16rpx;
+.rec-cover {
+    width: 108rpx;
+    height: 108rpx;
     border-radius: 12rpx;
-    font-size: 21rpx;
+    overflow: hidden;
     flex-shrink: 0;
-    background: #f0f2e4;
-    color: #788146;
+    background: #f6e9df;
 }
 
-.rec-kind.kind-foodie {
-    background: #fdebe2;
-    color: #b4552e;
+.rec-cover-img {
+    width: 100%;
+    height: 100%;
 }
 
-.rec-kind.kind-ticket {
-    background: #e6eef7;
-    color: #4a6d99;
+.rec-cover-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48rpx;
+    color: #c9a98f;
 }
 
 .rec-body {
@@ -150,16 +153,6 @@
     background: #f0f2e4;
     color: #788146;
     font-size: 21rpx;
-}
-
-.detail-kind.kind-foodie {
-    background: #fdebe2;
-    color: #b4552e;
-}
-
-.detail-kind.kind-ticket {
-    background: #e6eef7;
-    color: #4a6d99;
 }
 
 .detail-title-row {

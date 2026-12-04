@@ -663,19 +663,28 @@
     -webkit-overflow-scrolling: touch;
 }
 
+.measure-box {
+    position: absolute;
+    left: -9999rpx;
+    top: 0;
+    width: 10rpx;
+    height: 10rpx;
+    overflow: hidden;
+}
+
 .modal-image {
     display: block;
     width: 100%;
-    max-height: 48vh;
-    background: #f3e4d8;
+    height: 100%;
+    background: #ffffff;
 }
 
 .modal-image-ph {
     display: flex;
-    height: 320rpx;
     align-items: center;
     justify-content: center;
     font-size: 120rpx;
+    background: #f3e4d8;
 }
 
 /* 多图轮播指示点：位于图片下方 */
@@ -770,4 +779,79 @@
     color: #ffffff;
     font-size: 28rpx;
     font-weight: 600;
+}
+
+/* 详情弹窗点图放大提示 */
+.modal-image-wrap {
+    position: relative;
+}
+
+.image-zoom-tip {
+    position: absolute;
+    right: 20rpx;
+    bottom: 20rpx;
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: rgba(43, 26, 18, 0.55);
+    color: #ffffff;
+    font-size: 21rpx;
+}
+
+/* 全屏看大图 */
+.img-preview-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.img-preview-photo {
+    width: 100%;
+}
+
+.img-preview-count {
+    position: absolute;
+    top: 60rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8rpx 24rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 26rpx;
+}
+
+.img-prev,
+.img-next {
+    position: absolute;
+    top: 50%;
+    width: 72rpx;
+    height: 72rpx;
+    margin-top: -36rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 52rpx;
+    line-height: 66rpx;
+    text-align: center;
+}
+
+.img-prev { left: 20rpx; }
+.img-next { right: 20rpx; }
+
+.img-preview-close {
+    position: absolute;
+    right: 28rpx;
+    top: 48rpx;
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 40rpx;
+    line-height: 58rpx;
+    text-align: center;
 }

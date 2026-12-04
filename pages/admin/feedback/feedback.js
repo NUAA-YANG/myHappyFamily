@@ -1,4 +1,5 @@
 const { feedbacks } = require('../../../utils/store');
+const auth = require('../../../utils/auth');
 
 function pad(n) {
     return n < 10 ? '0' + n : String(n);
@@ -24,6 +25,16 @@ Page({
         showConfirm: false,
         confirmContent: '',
         confirmBusy: false,
+        // 我要反馈弹窗
+        showSubmit: false,
+        submitName: '',
+        submitContent: '',
+        submitting: false,
+    },
+
+    onLoad() {
+        const profile = auth.readProfile() || {};
+        this.setData({ submitName: profile.nickname || '' });
     },
 
     onShow() {
@@ -70,6 +81,56 @@ Page({
             self.setData({ localToast: '' });
             self._toastTimer = null;
         }, 2500);
+    },
+
+    // ===== 我要反馈：弹窗提交 =====
+    openSubmit() {
+        const profile = auth.readProfile() || {};
+        this.setData({
+            showSubmit: true,
+            submitName: profile.nickname || this.data.submitName || '',
+            submitContent: '',
+            submitting: false,
+        });
+    },
+
+    closeSubmit() {
+        if (this.data.submitting) return;
+        this.setData({ showSubmit: false });
+    },
+
+    onSubmitNameInput(event) {
+        this.setData({ submitName: (event.detail && event.detail.value) || '' });
+    },
+
+    onSubmitContentInput(event) {
+        this.setData({ submitContent: (event.detail && event.detail.value) || '' });
+    },
+
+    submitFeedback() {
+        const self = this;
+        const name = String(this.data.submitName || '').trim();
+        const content = String(this.data.submitContent || '').trim();
+        if (!name) {
+            self.notify('请填写反馈人姓名');
+            return;
+        }
+        if (!content) {
+            self.notify('请填写反馈内容');
+            return;
+        }
+        if (this.data.submitting) return;
+        this.setData({ submitting: true });
+        feedbacks.create({ name: name, content: content })
+            .then(function () {
+                self.setData({ submitting: false, showSubmit: false });
+                self.notify('提交成功，感谢你的反馈');
+                self.loadData();
+            })
+            .catch(function (err) {
+                self.setData({ submitting: false });
+                self.notify((err && err.message) || '提交失败，请稍后重试');
+            });
     },
 
     noop() {},

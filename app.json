@@ -16,8 +16,7 @@
     "pages/memo/memo",
     "pages/memo/timeline/timeline",
     "pages/memo/outings/outings",
-    "pages/memo/foodies/foodies",
-    "pages/memo/tickets/tickets"
+    "pages/family/family"
   ],
   "window": {
     "navigationBarTitleText": "我的欢乐小家庭",

@@ -1,4 +1,4 @@
-const { outings, foodies, tickets } = require('../../../utils/store');
+const { outings } = require('../../../utils/store');
 const memo = require('../../../utils/memo-common');
 
 Page(Object.assign({}, memo.carouselMethods, {
@@ -52,35 +52,16 @@ Page(Object.assign({}, memo.carouselMethods, {
     loadData() {
         const self = this;
         self.setData({ viewState: 'loading', errorMsg: '' });
-        Promise.all([outings.list(), foodies.list(), tickets.list()])
-            .then(function (results) {
-                const all = [];
-                (results[0] || []).forEach(function (item) {
-                    all.push(Object.assign({}, item, {
-                        kind: 'outing', kindName: '游玩',
+        outings.list()
+            .then(function (list) {
+                const all = (list || []).map(function (item) {
+                    return Object.assign({}, item, {
+                        kind: 'outing', kindName: '时光',
                         date: item.visitDate || '',
-                        title: item.title || item.location || '一次游玩',
+                        title: item.title || item.location || '一段时光',
                         sub: item.companions ? '同行：' + item.companions : '',
                         amountText: '',
-                    }));
-                });
-                (results[1] || []).forEach(function (item) {
-                    all.push(Object.assign({}, item, {
-                        kind: 'foodie', kindName: '探店',
-                        date: item.visitDate || '',
-                        title: item.title || item.shopName || '一次探店',
-                        sub: item.recommended ? '推荐：' + item.recommended : '',
-                        amountText: '¥' + Number(item.totalAmount || 0).toFixed(2),
-                    }));
-                });
-                (results[2] || []).forEach(function (item) {
-                    all.push(Object.assign({}, item, {
-                        kind: 'ticket', kindName: '车票',
-                        date: item.travelDate || '',
-                        title: item.title || ((item.origin || '') + ' → ' + (item.destination || '')),
-                        sub: item.transport || '',
-                        amountText: '',
-                    }));
+                    });
                 });
 
                 // 按日期分组，日期倒序；同一天内按创建时间倒序

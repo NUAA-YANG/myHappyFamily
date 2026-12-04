@@ -66,16 +66,6 @@
     color: #4f7a45;
 }
 
-.module-card.foodie .module-icon {
-    background: #fdebe2;
-    color: #b4552e;
-}
-
-.module-card.ticket .module-icon {
-    background: #e6eef7;
-    color: #4a6d99;
-}
-
 .module-body {
     display: flex;
     flex: 1;

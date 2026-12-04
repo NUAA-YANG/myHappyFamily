@@ -42,14 +42,6 @@
             <text class="menu-arrow">›</text>
         </view>
 
-        <view class="menu-card" data-url="/pages/admin/feedback/feedback" bindtap="goTo">
-            <view class="menu-icon feedback">反</view>
-            <view class="menu-body">
-                <text class="menu-title">家人反馈</text>
-                <text class="menu-desc">查看家人提交的反馈与建议</text>
-            </view>
-            <text class="menu-arrow">›</text>
-        </view>
     </view>
 
     <button class="ghost-btn home-btn" bindtap="goHome">返回首页</button>

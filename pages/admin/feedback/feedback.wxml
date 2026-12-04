@@ -8,7 +8,7 @@
     </view>
     <view wx:else>
         <view class="list-head">
-            <text class="list-title">家人反馈（{{list.length}}）</text>
+            <text class="list-title">我的反馈（{{list.length}}）</text>
             <view class="head-right">
                 <text wx:if="{{unreadCount > 0}}" class="unread-badge">{{unreadCount}} 条未读</text>
                 <view class="refresh-btn" bindtap="loadData">{{refreshing ? '刷新中' : '刷新'}}</view>
@@ -30,6 +30,30 @@
             </view>
             <text class="fb-content">{{item.content}}</text>
             <text class="fb-time">{{item.timeText}}</text>
+        </view>
+    </view>
+
+    <!-- 悬浮我要反馈按钮 -->
+    <view class="fab-feedback" bindtap="openSubmit">＋ 我要反馈</view>
+
+    <!-- 我要反馈提交弹窗（复用原我要反馈表单） -->
+    <view wx:if="{{showSubmit}}" class="submit-mask" bindtap="closeSubmit"></view>
+    <view wx:if="{{showSubmit}}" class="submit-sheet" catchtap="noop">
+        <view class="submit-head">
+            <text class="submit-title">我要反馈</text>
+            <view class="submit-close" bindtap="closeSubmit">×</view>
+        </view>
+        <text class="submit-desc">菜品建议、口味想法或遇到的问题，都可以告诉我们</text>
+        <view class="submit-form">
+            <view class="submit-row">
+                <text class="submit-label">反馈人</text>
+                <input class="submit-input" placeholder="请输入你的姓名" value="{{submitName}}" bindinput="onSubmitNameInput" maxlength="20" />
+            </view>
+            <view class="submit-block">
+                <text class="submit-label">反馈内容</text>
+                <textarea class="submit-textarea" placeholder="请输入反馈内容" value="{{submitContent}}" bindinput="onSubmitContentInput" maxlength="500"></textarea>
+            </view>
+            <view class="submit-btn" bindtap="submitFeedback">{{submitting ? '提交中…' : '提交反馈'}}</view>
         </view>
     </view>
 

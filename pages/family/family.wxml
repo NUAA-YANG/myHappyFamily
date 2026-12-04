@@ -1,0 +1,184 @@
+<view class="page">
+    <view wx:if="{{viewState === 'loading'}}" class="state-box">
+        <text class="state-text">正在加载家庭列表…</text>
+    </view>
+    <view wx:elif="{{viewState === 'error'}}" class="state-box">
+        <text class="state-text">加载失败：{{errorMsg}}</text>
+        <button class="primary-btn" bindtap="loadData">重新加载</button>
+    </view>
+
+    <view wx:else class="family-view">
+        <view class="head-block">
+            <text class="head-kicker">MY FAMILY</text>
+            <text class="head-title">我的家庭</text>
+            <text class="head-sub">一家人，用一个 ID 连起来</text>
+        </view>
+
+        <view class="action-row">
+            <view class="action-btn create" bindtap="openCreate">＋ 创建家庭</view>
+            <view class="action-btn join" bindtap="openJoin">申请加入</view>
+        </view>
+
+        <!-- 管理员待审批入口 / 我的申请入口 -->
+        <view class="apply-bar">
+            <view wx:if="{{pendingCount > 0}}" class="apply-entry admin" bindtap="openApplications">待审批申请 {{pendingCount}} →</view>
+            <view wx:else class="apply-entry muted">暂无待审批申请</view>
+            <view class="apply-entry" bindtap="openMyApplications">我的申请 →</view>
+        </view>
+
+        <view wx:if="{{families.length === 0}}" class="empty-hint">你还没有加入任何家庭，点上方「创建家庭」或「加入家庭」开始吧</view>
+
+        <view wx:else class="family-list">
+            <view wx:for="{{families}}" wx:key="id" class="family-card">
+                <view class="card-top">
+                    <text class="family-name">{{item.name}}</text>
+                    <!-- 右上角操作图标：复制（所有成员）+ 管理员改名/删除 -->
+                    <view class="card-icons">
+                        <view class="card-icon copy" data-id="{{item.familyId}}" data-name="{{item.name}}" bindtap="copyFamilyInfo">⧉</view>
+                        <view wx:if="{{item.isAdmin}}" class="card-icon" data-id="{{item.familyId}}" data-name="{{item.name}}" bindtap="openRename">✎</view>
+                        <view wx:if="{{item.isAdmin && item.canDelete}}" class="card-icon danger" data-id="{{item.familyId}}" bindtap="openRemoveFamily">✕</view>
+                    </view>
+                </view>
+                <view class="id-row">
+                    <text class="id-label">家庭 ID</text>
+                    <text class="id-value">{{item.familyId}}</text>
+                </view>
+                <view class="info-row">
+                    <text class="info-label">创建时间</text>
+                    <text class="info-value">{{item.timeText}}</text>
+                </view>
+
+                <!-- 家庭成员：逐条列表 -->
+                <view class="members-head">
+                    <text class="members-title">家庭成员（{{item.memberCount}}）</text>
+                </view>
+                <view wx:if="{{item.membersView.length === 0}}" class="members-empty">暂无成员</view>
+                <view wx:for="{{item.membersView}}" wx:for-item="m" wx:key="name" class="member-row">
+                    <view class="member-avatar">{{m.name.charAt(0)}}</view>
+                    <view class="member-info">
+                        <text class="member-name">{{m.name}}{{m.isMe ? '（我）' : ''}}</text>
+                    </view>
+                    <!-- 身份：管理员可下拉切换 -->
+                    <picker wx:if="{{item.isAdmin && !m.isMe}}" range="{{roleOptions}}" value="{{m.roleIndex}}" data-fid="{{item.familyId}}" data-name="{{m.name}}" data-uid="{{m.uid}}" data-role="{{m.role}}" bindchange="onRolePickerChange">
+                        <view class="role-picker {{m.role === 'admin' ? 'admin' : ''}}">{{m.roleText}} ▾</view>
+                    </picker>
+                    <view wx:else class="role-static {{m.role === 'admin' ? 'admin' : ''}}">{{m.roleText}}</view>
+                    <!-- 最右侧移出图标：仅管理员且非自己 -->
+                    <view wx:if="{{item.isAdmin && !m.isMe}}" class="member-remove-icon" data-fid="{{item.familyId}}" data-name="{{m.name}}" data-uid="{{m.uid}}" bindtap="openRemoveMember">✕</view>
+                </view>
+            </view>
+        </view>
+
+        <view class="bottom-note">—— 家，是同一串数字 ——</view>
+    </view>
+
+    <!-- 创建家庭 -->
+    <view wx:if="{{showCreate}}" class="mask" bindtap="closeCreate"></view>
+    <view wx:if="{{showCreate}}" class="sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">创建家庭</text>
+            <view class="sheet-close" bindtap="closeCreate">×</view>
+        </view>
+        <text class="sheet-desc">创建后随机生成 8 位数字家庭 ID，你将成为管理员。</text>
+        <view class="form-block">
+            <text class="form-label">家庭名称</text>
+            <input class="form-input" placeholder="如：欢乐一家亲" value="{{createName}}" bindinput="onCreateNameInput" maxlength="30" />
+        </view>
+        <view class="sheet-submit" bindtap="confirmCreate">{{creating ? '创建中…' : '确认创建'}}</view>
+    </view>
+
+    <!-- 加入家庭 -->
+    <view wx:if="{{showJoin}}" class="mask" bindtap="closeJoin"></view>
+    <view wx:if="{{showJoin}}" class="sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">加入家庭</text>
+            <view class="sheet-close" bindtap="closeJoin">×</view>
+        </view>
+        <text class="sheet-desc">输入家庭名称与 8 位数字 ID，两者完全匹配后提交申请，经管理员审批通过后才能加入。</text>
+        <view class="form-block">
+            <text class="form-label">家庭名称</text>
+            <input class="form-input" placeholder="如：欢乐一家亲" value="{{joinName}}" bindinput="onJoinNameInput" maxlength="30" />
+        </view>
+        <view class="form-block">
+            <text class="form-label">家庭 ID</text>
+            <input class="form-input" type="number" placeholder="8 位数字" value="{{joinId}}" bindinput="onJoinIdInput" maxlength="8" />
+        </view>
+        <view class="sheet-submit" bindtap="confirmJoin">{{joining ? '提交中…' : '提交申请'}}</view>
+    </view>
+
+    <!-- 修改家庭名称 -->
+    <view wx:if="{{showRename}}" class="mask" bindtap="closeRename"></view>
+    <view wx:if="{{showRename}}" class="sheet">
+        <view class="sheet-head">
+            <text class="sheet-title">修改家庭名称</text>
+            <view class="sheet-close" bindtap="closeRename">×</view>
+        </view>
+        <view class="form-block">
+            <text class="form-label">新的家庭名称</text>
+            <input class="form-input" placeholder="输入新的家庭名称" value="{{renameValue}}" bindinput="onRenameInput" maxlength="30" />
+        </view>
+        <view class="sheet-submit" bindtap="confirmRename">{{renaming ? '保存中…' : '保存'}}</view>
+    </view>
+
+    <!-- 移出成员确认 -->
+    <view wx:if="{{showRemoveMember}}" class="mask" bindtap="closeRemoveMember"></view>
+    <view wx:if="{{showRemoveMember}}" class="confirm-card">
+        <view class="confirm-title">移出成员</view>
+        <view class="confirm-content">确定将「{{removeMemberName}}」移出家庭吗？移出后需重新加入。</view>
+        <view class="confirm-actions">
+            <view class="confirm-cancel" bindtap="closeRemoveMember">取消</view>
+            <view class="confirm-ok" bindtap="confirmRemoveMember">{{removingMember ? '处理中…' : '确认移出'}}</view>
+        </view>
+    </view>
+
+    <!-- 删除家庭确认 -->
+    <view wx:if="{{showRemoveFamily}}" class="mask" bindtap="closeRemoveFamily"></view>
+    <view wx:if="{{showRemoveFamily}}" class="confirm-card">
+        <view class="confirm-title">删除家庭</view>
+        <view class="confirm-content">确定删除这个家庭吗？删除后家庭 ID 将无法恢复。</view>
+        <view class="confirm-actions">
+            <view class="confirm-cancel" bindtap="closeRemoveFamily">取消</view>
+            <view class="confirm-ok" bindtap="confirmRemoveFamily">{{removingFamily ? '删除中…' : '确认删除'}}</view>
+        </view>
+    </view>
+
+    <!-- 管理员审批列表 -->
+    <view wx:if="{{showApplications}}" class="mask" bindtap="closeApplications"></view>
+    <view wx:if="{{showApplications}}" class="sheet sheet-tall">
+        <view class="sheet-head">
+            <text class="sheet-title">待审批申请</text>
+            <view class="sheet-close" bindtap="closeApplications">×</view>
+        </view>
+        <view wx:if="{{applications.length === 0}}" class="app-empty">暂无待审批申请</view>
+        <view wx:for="{{applications}}" wx:key="id" class="app-row">
+            <view class="app-info">
+                <text class="app-name">{{item.applicantName}}</text>
+                <text class="app-uid">用户 ID：{{item.applicantUid}}</text>
+                <text class="app-meta">申请加入：{{item.familyName}} · {{item.timeText}}</text>
+            </view>
+            <view class="app-ops">
+                <view class="app-btn approve" data-id="{{item.id}}" bindtap="approveApplication">通过</view>
+                <view class="app-btn reject" data-id="{{item.id}}" bindtap="rejectApplication">拒绝</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 我的申请状态 -->
+    <view wx:if="{{showMyApplications}}" class="mask" bindtap="closeMyApplications"></view>
+    <view wx:if="{{showMyApplications}}" class="sheet sheet-tall">
+        <view class="sheet-head">
+            <text class="sheet-title">我的申请</text>
+            <view class="sheet-close" bindtap="closeMyApplications">×</view>
+        </view>
+        <view wx:if="{{myApplications.length === 0}}" class="app-empty">你还没有提交过加入申请</view>
+        <view wx:for="{{myApplications}}" wx:key="id" class="app-row">
+            <view class="app-info">
+                <text class="app-name">{{item.familyName || item.familyId}}</text>
+                <text class="app-meta">申请时间：{{item.timeText}}</text>
+            </view>
+            <text class="app-status {{item.status}}">{{item.statusText}}</text>
+        </view>
+    </view>
+
+    <view wx:if="{{toast}}" class="local-toast" bindtap="noop">{{toast}}</view>
+</view>

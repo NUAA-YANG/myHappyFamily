@@ -6,6 +6,309 @@
     background: linear-gradient(160deg, #fdf4ea 0%, #fbe8d6 45%, #f7dcc4 100%);
 }
 
+/* 下拉菜单外部点击关闭的透明遮罩 */
+.user-menu-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 24;
+    background: transparent;
+}
+
+/* 右上角登录 / 用户信息 */
+.auth-corner {
+    position: fixed;
+    right: 32rpx;
+    top: 24rpx;
+    z-index: 25;
+}
+
+.login-entry {
+    padding: 12rpx 30rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.86);
+    color: #a96a2e;
+    font-size: 25rpx;
+    font-weight: 600;
+    box-shadow: 0 4rpx 16rpx rgba(138, 84, 42, 0.12);
+}
+
+.user-entry {
+    box-sizing: border-box;
+    display: flex;
+    width: 68rpx;
+    height: 68rpx;
+    align-items: center;
+    padding: 6rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4rpx 16rpx rgba(138, 84, 42, 0.12);
+    transition: width 0.2s ease;
+}
+
+.user-entry.expanded {
+    width: 240rpx;
+    padding-right: 20rpx;
+    border-radius: 999rpx;
+}
+
+.user-avatar {
+    width: 52rpx;
+    height: 52rpx;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.user-avatar-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdeee0;
+    color: #c0392b;
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.user-name {
+    flex: 1;
+    min-width: 0;
+    margin-left: 12rpx;
+    font-size: 24rpx;
+    color: #6b4028;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-menu {
+    position: absolute;
+    right: 0;
+    top: 84rpx;
+    box-sizing: border-box;
+    width: 240rpx;
+    border-radius: 16rpx;
+    background: #ffffff;
+    box-shadow: 0 8rpx 28rpx rgba(90, 51, 32, 0.18);
+    overflow: hidden;
+}
+
+.user-menu-id {
+    display: flex;
+    padding: 20rpx 10rpx;
+    align-items: center;
+    justify-content: center;
+    gap: 12rpx;
+    border-bottom: 2rpx solid #f3e6dc;
+}
+
+.user-menu-id-label {
+    font-size: 26rpx;
+    color: #9a8275;
+    flex-shrink: 0;
+}
+
+.user-menu-id-value {
+    font-size: 26rpx;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #c0392b;
+    white-space: nowrap;
+}
+
+.user-menu-item {
+    padding: 22rpx 28rpx;
+    font-size: 26rpx;
+    color: #7a2318;
+    text-align: center;
+}
+
+.user-menu-item + .user-menu-item {
+    border-top: 2rpx solid #f3e6dc;
+}
+
+/* 登录弹窗 */
+.mask {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(43, 26, 18, 0.5);
+}
+
+.login-sheet {
+    position: fixed;
+    left: 40rpx;
+    right: 40rpx;
+    top: 50%;
+    z-index: 31;
+    box-sizing: border-box;
+    padding: 36rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    transform: translateY(-50%);
+}
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #7a2318;
+}
+
+.sheet-close {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 50%;
+    background: #f6e9df;
+    color: #7a5c4d;
+    font-size: 34rpx;
+    line-height: 44rpx;
+    text-align: center;
+}
+
+.sheet-desc {
+    display: block;
+    margin-top: 16rpx;
+    font-size: 23rpx;
+    line-height: 1.6;
+    color: #9a8275;
+}
+
+.avatar-btn {
+    display: flex;
+    width: 100%;
+    margin-top: 28rpx;
+    padding: 24rpx 0;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 16rpx;
+    background: #fdf6f0;
+    font-size: 24rpx;
+    line-height: 1.4;
+}
+
+.avatar-btn::after {
+    border: none;
+}
+
+.avatar-preview {
+    width: 112rpx;
+    height: 112rpx;
+    border-radius: 50%;
+    background: #f6e9df;
+}
+
+.avatar-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c0392b;
+    font-size: 56rpx;
+}
+
+.avatar-hint {
+    margin-top: 12rpx;
+    color: #a96a2e;
+}
+
+.nickname-row {
+    display: flex;
+    align-items: center;
+    margin-top: 24rpx;
+    padding: 16rpx 20rpx;
+    border-radius: 14rpx;
+    background: #fdf6f0;
+}
+
+.nickname-label {
+    width: 100rpx;
+    font-size: 26rpx;
+    color: #6b4028;
+}
+
+.nickname-input {
+    flex: 1;
+    min-width: 0;
+    font-size: 27rpx;
+    color: #2b1a12;
+}
+
+.login-submit {
+    margin-top: 32rpx;
+    height: 84rpx;
+    line-height: 84rpx;
+    border-radius: 16rpx;
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 退出确认 */
+.confirm-card {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 31;
+    box-sizing: border-box;
+    width: 86%;
+    max-width: 620rpx;
+    padding: 40rpx 36rpx 32rpx;
+    border-radius: 24rpx;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+}
+
+.confirm-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    color: #7a2318;
+    text-align: center;
+}
+
+.confirm-content {
+    margin-top: 20rpx;
+    font-size: 27rpx;
+    line-height: 1.6;
+    color: #7a5c4d;
+    text-align: center;
+}
+
+.confirm-actions {
+    display: flex;
+    margin-top: 36rpx;
+    gap: 20rpx;
+}
+
+.confirm-cancel,
+.confirm-ok {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    height: 76rpx;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14rpx;
+    font-size: 28rpx;
+    text-align: center;
+}
+
+.confirm-cancel {
+    background: #f6e9df;
+    color: #7a5c4d;
+}
+
+.confirm-ok {
+    background: #c0392b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
 /* 欢迎区 */
 .welcome {
     display: flex;
