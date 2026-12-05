@@ -39,6 +39,12 @@
                         <view wx:if="{{item.isAdmin && item.canDelete}}" class="card-icon danger" data-id="{{item.familyId}}" bindtap="openRemoveFamily">✕</view>
                     </view>
                 </view>
+                <!-- 当前家庭标识 / 切换入口 -->
+                <view class="current-family-bar {{item.isCurrent ? 'active' : ''}}">
+                    <text wx:if="{{item.isCurrent}}" class="current-tag">当前使用中</text>
+                    <view wx:else class="switch-btn" data-id="{{item.familyId}}" bindtap="switchToFamily">切换到此家庭</view>
+                    <text class="current-hint">{{item.isCurrent ? '小炒与朝花夕拾的数据将记入此家庭' : '切换后，数据只显示此家庭的内容'}}</text>
+                </view>
                 <view class="id-row">
                     <text class="id-label">家庭 ID</text>
                     <text class="id-value">{{item.familyId}}</text>

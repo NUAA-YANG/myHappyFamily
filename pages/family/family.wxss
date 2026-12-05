@@ -134,6 +134,49 @@
     color: #5a3320;
 }
 
+/* 当前家庭标识 / 切换入口 */
+.current-family-bar {
+    display: flex;
+    margin-top: 18rpx;
+    padding: 16rpx 20rpx;
+    align-items: center;
+    border-radius: 14rpx;
+    background: #faf3ed;
+}
+
+.current-family-bar.active {
+    background: #fdeee2;
+}
+
+.current-tag {
+    flex-shrink: 0;
+    padding: 8rpx 16rpx;
+    border-radius: 999rpx;
+    background: #c0392b;
+    color: #ffffff;
+    font-size: 22rpx;
+    font-weight: 600;
+}
+
+.switch-btn {
+    flex-shrink: 0;
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: #ffffff;
+    border: 2rpx solid #c0392b;
+    color: #c0392b;
+    font-size: 22rpx;
+    font-weight: 600;
+}
+
+.current-hint {
+    flex: 1;
+    margin-left: 14rpx;
+    font-size: 20rpx;
+    line-height: 1.4;
+    color: #9a8275;
+}
+
 .member-badge {
     padding: 6rpx 16rpx;
     border-radius: 999rpx;

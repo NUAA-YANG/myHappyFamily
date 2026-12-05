@@ -21,20 +21,29 @@ function num(value) {
 }
 
 // ===== 家庭数据隔离 =====
-// 当前家庭 ID 由登录态自动解析（uid → 所在家庭），无家庭时为空、禁止新增业务数据
+// 当前家庭 ID 持久化在本机；无家庭时为空、禁止新增业务数据
+const CURRENT_FAMILY_KEY = 'xiange_current_family_id';
 let currentFamilyId = '';
 let contextPromise = null;
 let contextTime = 0;
 
+function readStoredFamilyId() {
+    try { return String(wx.getStorageSync(CURRENT_FAMILY_KEY) || '').trim(); }
+    catch (e) { return ''; }
+}
+
 function setCurrentFamilyId(id) {
     currentFamilyId = String(id || '').trim();
+    try { wx.setStorageSync(CURRENT_FAMILY_KEY, currentFamilyId); } catch (e) {}
 }
 
 function getCurrentFamilyId() {
     return currentFamilyId;
 }
 
-// 解析并缓存当前家庭上下文（uid → 第一个所在家庭）；强制刷新用于创建/加入/删除家庭后
+// 解析并缓存当前家庭上下文：
+// 1) 本机已记住的家庭若仍是本人所在家庭 → 沿用（显式切换的选择被尊重）
+// 2) 否则取第一个所在家庭；3) 无家庭则清空
 function ensureFamilyContext(force) {
     const expired = Date.now() - contextTime > 5000;
     if (!force && contextPromise && !expired) return contextPromise;
@@ -45,8 +54,11 @@ function ensureFamilyContext(force) {
         const name = profile.nickname || '';
         return families.listByMember(uid, name);
     }).then(function (list) {
-        const first = (list && list.length) ? list[0] : null;
-        setCurrentFamilyId(first ? first.familyId : '');
+        const own = list || [];
+        const stored = readStoredFamilyId();
+        const storedValid = stored && own.some(function (f) { return f.familyId === stored; });
+        let chosen = storedValid ? stored : (own.length ? own[0].familyId : '');
+        setCurrentFamilyId(chosen);
         return currentFamilyId;
     }).catch(function () {
         setCurrentFamilyId('');
@@ -57,6 +69,20 @@ function ensureFamilyContext(force) {
 
 function refreshFamilyContext() {
     return ensureFamilyContext(true);
+}
+
+// 显式切换当前家庭：校验目标家庭必须是本人所在家庭，防止越权切换
+function switchFamily(familyId) {
+    const target = String(familyId || '').trim();
+    if (!target) return Promise.reject(new Error('请选择要切换的家庭'));
+    const profile = auth.readProfile() || {};
+    return families.listByMember(auth.getUid(), profile.nickname || '').then(function (list) {
+        const ok = (list || []).some(function (f) { return f.familyId === target; });
+        if (!ok) throw new Error('你不是该家庭成员，无法切换');
+        setCurrentFamilyId(target);
+        refreshFamilyContext();
+        return target;
+    });
 }
 
 function requireFamily() {
@@ -958,5 +984,5 @@ const tickets = {
 module.exports = {
     cloud, categories, materials, dishes, orders, feedbacks, comments, outingComments, families, applications,
     outings, foodies, tickets, MATERIAL_TYPES,
-    setCurrentFamilyId, getCurrentFamilyId, requireFamily, refreshFamilyContext,
+    setCurrentFamilyId, getCurrentFamilyId, requireFamily, refreshFamilyContext, switchFamily,
 };

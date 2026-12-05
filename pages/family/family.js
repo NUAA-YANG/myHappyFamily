@@ -1,4 +1,4 @@
-const { families, applications, refreshFamilyContext } = require('../../utils/store');
+const { families, applications, refreshFamilyContext, switchFamily, getCurrentFamilyId } = require('../../utils/store');
 const auth = require('../../utils/auth');
 
 function pad(n) {
@@ -80,8 +80,12 @@ Page({
         const me = this.data.currentNickname;
         const uid = this.data.currentUid;
         self.setData({ viewState: 'loading', errorMsg: '' });
-        families.listByMember(uid, me)
+        refreshFamilyContext()
+            .then(function () {
+                return families.listByMember(uid, me);
+            })
             .then(function (list) {
+                const currentId = getCurrentFamilyId();
                 const rows = (list || []).map(function (f) {
                     const isAdmin = families.isAdmin(f.members, uid, me);
                     const isMe = function (m) {
@@ -91,6 +95,7 @@ Page({
                     return Object.assign({}, f, {
                         timeText: self.formatTime(f.createdAt),
                         memberCount: f.members.length,
+                        isCurrent: f.familyId === currentId,
                         membersView: f.members.map(function (m) {
                             return {
                                 name: m.name,
@@ -187,6 +192,21 @@ Page({
             data: text,
             fail: function () { self.notify('复制失败，请重试'); },
         });
+    },
+
+    // ===== 切换当前家庭 =====
+    switchToFamily(event) {
+        const self = this;
+        const fid = String(event.currentTarget.dataset.id || '').trim();
+        if (!fid || fid === getCurrentFamilyId()) return;
+        switchFamily(fid)
+            .then(function () {
+                self.notify('已切换到该家庭');
+                self.loadData();
+            })
+            .catch(function (err) {
+                self.notify((err && err.message) || '切换失败');
+            });
     },
 
     // ===== 创建家庭 =====
