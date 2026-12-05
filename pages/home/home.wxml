@@ -34,7 +34,7 @@
         </view>
     </view>
 
-    <!-- 主推应用：贤哥江西小炒 -->
+    <!-- 主推应用：家味小厨 -->
     <view class="section-label">
         <text class="section-text">常用应用</text>
         <view class="section-rule"></view>
@@ -45,7 +45,7 @@
         <view class="feature-glow"></view>
         <view class="feature-top">
             <view class="feature-icon-wrap">
-                <image class="feature-icon" src="{{primary.icon}}" mode="aspectFit"></image>
+                <text class="feature-glyph primary-glyph">{{primary.glyph}}</text>
             </view>
             <view class="feature-tag">主力应用</view>
         </view>

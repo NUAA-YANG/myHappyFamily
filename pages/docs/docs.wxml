@@ -29,7 +29,7 @@
     </view>
 
     <view class="section">
-        <view class="section-head"><view class="section-dot dish"></view><text class="section-title">贤哥江西小炒（点餐）</text></view>
+        <view class="section-head"><view class="section-dot dish"></view><text class="section-title">家味小厨（点餐）</text></view>
         <view class="item">
             <text class="item-title">点菜</text>
             <text class="item-desc">按类别浏览菜品，顶部搜索，分类侧边联动，详情多图轮播，购物车选菜、填写备注后提交。</text>

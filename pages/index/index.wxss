@@ -12,12 +12,21 @@
     margin-bottom: 56rpx;
 }
 
-.logo {
+.logo-glyph-wrap {
+    display: flex;
     width: 180rpx;
     height: 180rpx;
+    align-items: center;
+    justify-content: center;
     border-radius: 32rpx;
     background: #ffffff;
     box-shadow: 0 12rpx 32rpx rgba(122, 35, 24, 0.18);
+}
+
+.logo-glyph {
+    font-size: 108rpx;
+    line-height: 1;
+    color: #c0392b;
 }
 
 .brand {

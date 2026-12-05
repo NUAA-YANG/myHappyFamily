@@ -1,8 +1,6 @@
-const logoImage = require('../../utils/logo-image');
-
 Page({
     data: {
-        logoUrl: logoImage,
+        logoGlyph: '❖',
     },
 
     goTo(event) {

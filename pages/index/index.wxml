@@ -1,7 +1,7 @@
 <view class="page">
     <view class="hero">
-        <image class="logo" src="{{logoUrl}}" mode="aspectFit"></image>
-        <text class="brand">贤哥江西小炒</text>
+        <view class="logo-glyph-wrap"><text class="logo-glyph">{{logoGlyph}}</text></view>
+        <text class="brand">家味小厨</text>
         <text class="tagline">今天想吃什么，家人一起点</text>
     </view>
 

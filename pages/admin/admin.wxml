@@ -1,7 +1,7 @@
 <view class="page">
     <view class="admin-hero">
         <text class="admin-title">管理后台</text>
-        <text class="admin-subtitle">贤哥江西小炒 · 家用点餐管理</text>
+        <text class="admin-subtitle">家味小厨 · 家用点餐管理</text>
     </view>
 
     <view class="menu-list">

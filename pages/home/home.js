@@ -1,4 +1,3 @@
-const logoImage = require('../../utils/logo-image');
 const auth = require('../../utils/auth');
 
 function pad(n) {
@@ -13,9 +12,9 @@ Page({
         timeText: '',
         primary: {
             id: 'xiange',
-            name: '贤哥江西小炒',
+            name: '家味小厨',
             desc: '家用点餐小程序',
-            icon: logoImage,
+            glyph: '❖',
             url: '/pages/index/index',
         },
         secondary: {

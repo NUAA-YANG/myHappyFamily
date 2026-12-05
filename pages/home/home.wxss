@@ -456,6 +456,10 @@
     line-height: 1;
 }
 
+.feature-glyph.primary-glyph {
+    color: #c0392b;
+}
+
 .feature-card.secondary .feature-tag {
     border-color: rgba(122, 138, 92, 0.42);
     color: #788146;
