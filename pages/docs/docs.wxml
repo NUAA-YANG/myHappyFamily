@@ -1,94 +1,82 @@
 <view class="page">
     <view class="intro">
         <text class="intro-title">我的欢乐小家庭</text>
-        <text class="intro-desc">一款家用微信小程序，把「点餐」和「家庭生活记录」放在一起：家人可以在家点菜、查看订单与评论，也可以把出游的点滴记录下来，形成一本属于自己家庭的时光册。</text>
+        <text class="intro-desc">跟着下面的步骤走一遍，就能和家人一起用起来。</text>
     </view>
 
-    <view class="section">
-        <view class="section-head"><view class="section-dot family"></view><text class="section-title">家庭</text></view>
-        <view class="item">
-            <text class="item-title">创建家庭</text>
-            <text class="item-desc">填写家庭名称，系统生成 8 位数字家庭 ID，创建者自动成为管理员。</text>
+    <!-- 步骤一：登录 -->
+    <view class="step">
+        <view class="step-head">
+            <view class="step-num">1</view>
+            <view class="step-head-text">
+                <text class="step-title">先登录</text>
+                <text class="step-sub">用微信头像和昵称，让家人认出你</text>
+            </view>
         </view>
-        <view class="item">
-            <text class="item-title">加入家庭（管理员审批制）</text>
-            <text class="item-desc">输入家庭名称 + 8 位 ID 提交申请；管理员在「待审批申请」里看到申请人的昵称与用户 ID，通过后才正式加入，也可拒绝。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">成员管理</text>
-            <text class="item-desc">管理员可设置成员身份（管理员/普通用户）、移出成员；最后一名管理员不可降级或移出，无其他成员时可删除家庭。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">复制家庭信息</text>
-            <text class="item-desc">卡片右上角一键复制「家庭名称 + 家庭 ID」，方便发给家人加入。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">我的申请</text>
-            <text class="item-desc">申请人可随时查看自己提交的申请状态（待审批 / 已通过 / 未通过）。</text>
+        <view class="step-body">
+            <view class="line"><text class="line-dot"></text><text class="line-text">打开小程序，点右上角的「登录」。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">选择微信头像、填一个昵称，完成登录。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">登录后右上角变成你的头像，点开能看到用户 ID、我的家庭、我的反馈。</text></view>
+            <view class="tip">用户 ID 是你的身份标识，家人加你进家庭、管理员审批申请时都会用到，可点「复制用户 ID」发给家人。</view>
         </view>
     </view>
 
-    <view class="section">
-        <view class="section-head"><view class="section-dot dish"></view><text class="section-title">家味小厨（点餐）</text></view>
-        <view class="item">
-            <text class="item-title">点菜</text>
-            <text class="item-desc">按类别浏览菜品，顶部搜索，分类侧边联动，详情多图轮播，购物车选菜、填写备注后提交。</text>
+    <!-- 步骤二：家庭 -->
+    <view class="step">
+        <view class="step-head">
+            <view class="step-num">2</view>
+            <view class="step-head-text">
+                <text class="step-title">建一个家庭，或加入家人的家庭</text>
+                <text class="step-sub">所有数据都按家庭存放，这一步必做</text>
+            </view>
         </view>
-        <view class="item">
-            <text class="item-title">美食日历</text>
-            <text class="item-desc">有订单的日期带标记，点击可跳转到当天的订单历史。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">订单历史</text>
-            <text class="item-desc">按天汇总，可修改备注，支持文字 + 最多 3 张图的评论。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">管理后台</text>
-            <text class="item-desc">菜品类别与菜品材料管理（新增/编辑/删除/长按拖拽排序）、菜品增删改查（类别单选、材料五类多选、最多 3 张图）。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">订单管理</text>
-            <text class="item-desc">材料汇总、菜品汇总、订单明细，一键复制清单；历史按天汇总与删除。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">菜品统计</text>
-            <text class="item-desc">按日期范围查询，按数量降序展示。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">我的反馈</text>
-            <text class="item-desc">头像菜单进入，底部悬浮「我要反馈」弹窗提交，最新反馈排在第一条。</text>
+        <view class="step-body">
+            <view class="branch">
+                <text class="branch-label">你来建家庭</text>
+                <view class="line"><text class="line-dot"></text><text class="line-text">点「我的家庭」→「创建家庭」，填家庭名称即可。</text></view>
+                <view class="line"><text class="line-dot"></text><text class="line-text">系统生成 8 位家庭 ID，你是管理员；点卡片右上角可复制「名称 + ID」发给家人。</text></view>
+            </view>
+            <view class="branch">
+                <text class="branch-label">加入家人的家庭</text>
+                <view class="line"><text class="line-dot"></text><text class="line-text">点「申请加入」，填家人给你的名称 + 8 位 ID，提交申请。</text></view>
+                <view class="line"><text class="line-dot"></text><text class="line-text">管理员通过后你就加入了；在「我的申请」可看审批进度。</text></view>
+            </view>
+            <view class="tip">没建或没加入家庭时，两个模块都看不到数据、也不能新增。如果你同时在多个家庭，家庭卡片上点「切换到此家庭」即可切换，看到的就是那个家庭的数据。</view>
         </view>
     </view>
 
-    <view class="section">
-        <view class="section-head"><view class="section-dot memo"></view><text class="section-title">朝花夕拾（生活记录）</text></view>
-        <view class="item">
-            <text class="item-title">时光记录</text>
-            <text class="item-desc">小红书风格双列瀑布流，支持搜索（关键词 + 日期）、新增/编辑/删除。</text>
+    <!-- 步骤三：家味小厨 -->
+    <view class="step">
+        <view class="step-head">
+            <view class="step-num">3</view>
+            <view class="step-head-text">
+                <text class="step-title">用「家味小厨」点菜</text>
+                <text class="step-sub">先录菜品，家人再点，订单自动汇总</text>
+            </view>
         </view>
-        <view class="item">
-            <text class="item-title">详情与评论</text>
-            <text class="item-desc">多图轮播（滑动后停止自动播放）、点击全屏看大图；详情内可留言、可回复，昵称本地记忆。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">时光总览</text>
-            <text class="item-desc">把时光记录按日期分组汇总，形成家庭的时间线。</text>
+        <view class="step-body">
+            <view class="line"><text class="line-dot"></text><text class="line-text">先在「管理后台」建菜品类别、录几道菜，家人才能点到。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">在「我要点菜」里选菜、填备注、提交，订单就记下来了。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">「美食日历」看哪天点过餐，点一下直达当天订单；订单可改备注、发图片评论。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">管理端到「订单管理」看材料/菜品汇总，一键复制清单去备菜。</text></view>
         </view>
     </view>
 
-    <view class="section">
-        <view class="section-head"><view class="section-dot user"></view><text class="section-title">登录与账号</text></view>
-        <view class="item">
-            <text class="item-title">登录</text>
-            <text class="item-desc">右上角微信头像 + 昵称登录，点击头像展开菜单：用户 ID、复制用户 ID、我的家庭、我的反馈、退出登录。</text>
+    <!-- 步骤四：朝花夕拾 -->
+    <view class="step">
+        <view class="step-head">
+            <view class="step-num">4</view>
+            <view class="step-head-text">
+                <text class="step-title">用「朝花夕拾」记生活</text>
+                <text class="step-sub">把家里的出游和故事，攒成一本时光册</text>
+            </view>
         </view>
-        <view class="item">
-            <text class="item-title">用户 ID</text>
-            <text class="item-desc">登录时生成 8 位随机用户 ID，家庭成员与审批以该 ID 为身份依据。</text>
-        </view>
-        <view class="item">
-            <text class="item-title">家庭数据隔离</text>
-            <text class="item-desc">不同家庭之间数据互相隔离：没有家庭时看不到任何业务数据，也无法新增；只有同家庭成员之间才能互相看到数据。</text>
+        <view class="step-body">
+            <view class="line"><text class="line-dot"></text><text class="line-text">进「时光记录」，点右下角悬浮「＋」发布一条，可配多张照片。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">在记录详情里留言、回复，家人的互动都在同一条下面。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">「时光总览」把所有记录按日期排好，翻一翻就是家庭的时间线。</text></view>
         </view>
     </view>
+
+    <view class="ending">现在就叫上家人，一起开始吧</view>
 </view>
