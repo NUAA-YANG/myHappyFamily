@@ -12,14 +12,9 @@
             <text wx:if="{{showUserMenu}}" class="user-name">{{userNickname}}</text>
         </view>
         <view wx:if="{{showUserMenu && isLoggedIn}}" class="user-menu">
-            <view class="user-menu-id">
-                <text class="user-menu-id-label">用户 ID</text>
-                <text class="user-menu-id-value">{{userId}}</text>
-            </view>
-            <view class="user-menu-item" bindtap="copyUserId">复制用户 ID</view>
+            <view class="user-menu-item" bindtap="goProfile">个人信息</view>
             <view class="user-menu-item" bindtap="goFamily">我的家庭</view>
             <view class="user-menu-item" bindtap="goMyFeedback">我的反馈</view>
-            <view class="user-menu-item" bindtap="confirmLogout">退出登录</view>
         </view>
     </view>
 

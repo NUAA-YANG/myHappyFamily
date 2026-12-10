@@ -1,0 +1,46 @@
+<view class="page">
+    <view class="profile-head">
+        <image wx:if="{{avatar}}" class="avatar" src="{{avatar}}" mode="aspectFill"></image>
+        <view wx:else class="avatar avatar-ph">家</view>
+        <text class="head-name">{{nickname || '家人'}}</text>
+    </view>
+
+    <view class="card">
+        <view class="row">
+            <text class="row-label">昵称</text>
+            <block wx:if="{{editing}}">
+                <input class="row-input" value="{{nickname}}" bindinput="onNicknameInput" maxlength="20" placeholder="请输入昵称" />
+            </block>
+            <text wx:else class="row-value">{{nickname}}</text>
+        </view>
+        <view class="row">
+            <text class="row-label">用户 ID</text>
+            <text class="row-value id-value">{{userId}}</text>
+        </view>
+    </view>
+
+    <view class="btn-row" wx:if="{{editing}}">
+        <view class="btn ghost" bindtap="cancelEdit">取消</view>
+        <view class="btn primary" bindtap="saveNickname">保存</view>
+    </view>
+    <view class="btn-row" wx:else>
+        <view class="btn ghost" bindtap="copyUserId">复制用户 ID</view>
+        <view class="btn primary" bindtap="startEdit">修改昵称</view>
+    </view>
+
+    <view class="logout" bindtap="confirmLogout">退出登录</view>
+
+    <view class="hint">修改昵称后，会自动同步到所有家庭的成员列表中。</view>
+
+    <!-- 退出确认弹层 -->
+    <view wx:if="{{showLogoutConfirm}}" class="modal-mask" bindtap="cancelLogout">
+        <view class="modal" catchtap="noop">
+            <text class="modal-title">确认退出登录？</text>
+            <text class="modal-desc">退出后可重新登录，用户 ID 不会变</text>
+            <view class="modal-btns">
+                <view class="modal-btn cancel" bindtap="cancelLogout">取消</view>
+                <view class="modal-btn confirm" bindtap="doLogout">退出</view>
+            </view>
+        </view>
+    </view>
+</view>

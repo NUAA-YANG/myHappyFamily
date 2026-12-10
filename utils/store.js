@@ -715,6 +715,23 @@ const families = {
             return unwrap(familyAccess.remove(family.id));
         });
     },
+    // 修改本人昵称：同步更新本人所在所有家庭的成员 name（按 uid 定位）
+    updateMyNickname(uid, oldName, newName) {
+        const id = String(uid || '').trim();
+        const before = String(oldName || '').trim();
+        const name = String(newName || '').trim();
+        if (!id || !name) return Promise.resolve(0);
+        // 用旧昵称查本人所在家庭，兼容无 uid 的旧数据
+        return this.listByMember(id, before).then(function (list) {
+            const tasks = (list || []).map(function (f) {
+                const members = (f.members || []).map(function (m) {
+                    return (m.uid && m.uid === id) ? Object.assign({}, m, { name: name }) : m;
+                });
+                return unwrap(familyAccess.update(f.id, { members: members }));
+            });
+            return Promise.all(tasks).then(function () { return tasks.length; });
+        });
+    },
     isAdmin: isAdmin,
     // 审批通过时直接写入成员（内部用，仅 approve 调用）
     addMemberDirect(familyId, nickName, uid) {

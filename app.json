@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/home/home",
+    "pages/profile/profile",
     "pages/docs/docs",
     "pages/index/index",
     "pages/customer/customer",

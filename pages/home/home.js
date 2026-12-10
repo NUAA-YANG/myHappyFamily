@@ -150,6 +150,11 @@ Page({
         });
     },
 
+    goProfile() {
+        this.setData({ showUserMenu: false });
+        wx.navigateTo({ url: '/pages/profile/profile' });
+    },
+
     goFamily() {
         this.setData({ showUserMenu: false });
         wx.navigateTo({ url: '/pages/family/family' });
