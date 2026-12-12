@@ -7,6 +7,14 @@ function pad(n) {
 const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
 Page({
+    // 转发给朋友：别人点开先进首页，看介绍后登录/加入家庭
+    onShareAppMessage() {
+        return {
+            title: '我的欢乐小家庭 - 家人点菜与生活记录',
+            path: '/pages/home/home',
+        };
+    },
+
     data: {
         dateText: '',
         timeText: '',

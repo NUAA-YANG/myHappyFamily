@@ -4,6 +4,13 @@ const memo = require('../../../utils/memo-common');
 const MAX_IMAGES = 6;
 
 Page(Object.assign({}, memo.carouselMethods, memo.imageMeasureMethods, memo.imagePreviewMethods, memo.recordMethods, {
+    onShareAppMessage() {
+        return {
+            title: '朝花夕拾 - 把走过的路，过成故事',
+            path: '/pages/home/home',
+        };
+    },
+
     data: {
         viewState: 'loading',
         errorMsg: '',

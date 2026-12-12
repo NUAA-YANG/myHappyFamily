@@ -1,4 +1,11 @@
 Page({
+    onShareAppMessage() {
+        return {
+            title: '家味小厨 - 家人一起点菜',
+            path: '/pages/home/home',
+        };
+    },
+
     data: {
         logoGlyph: '❖',
     },

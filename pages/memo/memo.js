@@ -1,4 +1,11 @@
 Page({
+    onShareAppMessage() {
+        return {
+            title: '朝花夕拾 - 收藏家里的每一段时光',
+            path: '/pages/home/home',
+        };
+    },
+
     data: {
         modules: [
             {
