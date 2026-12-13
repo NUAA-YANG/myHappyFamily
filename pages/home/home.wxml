@@ -33,7 +33,7 @@
     <view class="section-label">
         <text class="section-text">常用应用</text>
         <view class="section-rule"></view>
-        <text class="section-count">02</text>
+        <text class="section-count">{{showMemo ? '02' : '01'}}</text>
     </view>
 
     <view class="feature-card" data-url="{{primary.url}}" bindtap="openApp">
@@ -52,7 +52,7 @@
         </view>
     </view>
 
-    <view class="feature-card secondary" data-url="{{secondary.url}}" bindtap="openApp">
+    <view wx:if="{{showMemo}}" class="feature-card secondary" data-url="{{secondary.url}}" bindtap="openApp">
         <view class="feature-glow"></view>
         <view class="feature-top">
             <view class="feature-icon-wrap">
@@ -102,7 +102,7 @@
             <text class="sheet-title">登录我的家</text>
             <view class="sheet-close" bindtap="closeLogin">×</view>
         </view>
-        <text class="sheet-desc">登录后可使用小炒点餐与朝花夕拾；信息仅保存在本机。</text>
+        <text class="sheet-desc">登录后即可使用家味小厨点餐；信息仅保存在本机。</text>
         <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
             <image wx:if="{{formAvatar}}" class="avatar-preview" src="{{formAvatar}}" mode="aspectFill"></image>
             <view wx:else class="avatar-preview avatar-ph">+</view>

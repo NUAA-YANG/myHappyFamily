@@ -15,9 +15,6 @@
     "pages/admin/orders",
     "pages/admin/stats",
     "pages/admin/feedback/feedback",
-    "pages/memo/memo",
-    "pages/memo/timeline/timeline",
-    "pages/memo/outings/outings",
     "pages/family/family"
   ],
   "window": {

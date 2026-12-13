@@ -10,12 +10,14 @@ Page({
     // 转发给朋友：别人点开先进首页，看介绍后登录/加入家庭
     onShareAppMessage() {
         return {
-            title: '我的欢乐小家庭 - 家人点菜与生活记录',
+            title: '家味小厨 - 家人一起点菜',
             path: '/pages/home/home',
         };
     },
 
     data: {
+        // 朝花夕拾暂时隐藏（个人主体不支持UGC类目），日后恢复改为 true
+        showMemo: false,
         dateText: '',
         timeText: '',
         primary: {
