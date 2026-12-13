@@ -7,11 +7,12 @@ function pad(n) {
 const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
 Page({
-    // 转发给朋友：别人点开先进首页，看介绍后登录/加入家庭
+    // 转发给朋友：统一分享小程序名片，别人点开先进首页
     onShareAppMessage() {
         return {
-            title: '家味小厨 - 家人一起点菜',
+            title: '我的欢乐小家庭 - 家人一起点菜',
             path: '/pages/home/home',
+            imageUrl: '/assets/share-cover.jpg',
         };
     },
 
