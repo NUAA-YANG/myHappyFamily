@@ -26,7 +26,7 @@
         <view class="menu-card order-card" data-url="/pages/admin/orders" bindtap="goTo">
             <view class="menu-icon order">单</view>
             <view class="menu-body">
-                <text class="menu-title">订单管理</text>
+                <text class="menu-title">订单汇总</text>
                 <text class="menu-desc">查看订单明细与汇总，完成菜品或整单</text>
             </view>
             <view wx:if="{{unreadOrders > 0}}" class="unread-badge">{{unreadOrders > 99 ? '99+' : unreadOrders}}</view>

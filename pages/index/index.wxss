@@ -77,6 +77,14 @@
     background: #fbe9e7;
 }
 
+.entry-card.summary .entry-icon {
+    background: #fdeee2;
+}
+
+.entry-card.stats .entry-icon {
+    background: #eef3e4;
+}
+
 .entry-body {
     display: flex;
     flex: 1;

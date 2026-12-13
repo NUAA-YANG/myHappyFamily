@@ -58,7 +58,7 @@
             <view class="line"><text class="line-dot"></text><text class="line-text">先在「管理后台」建菜品类别、录几道菜，家人才能点到。</text></view>
             <view class="line"><text class="line-dot"></text><text class="line-text">在「我要点菜」里选菜、填备注、提交，订单就记下来了。</text></view>
             <view class="line"><text class="line-dot"></text><text class="line-text">「美食日历」看哪天点过餐，点一下直达当天订单；订单可改备注、发图片评论。</text></view>
-            <view class="line"><text class="line-dot"></text><text class="line-text">管理端到「订单管理」看材料/菜品汇总，一键复制清单去备菜。</text></view>
+            <view class="line"><text class="line-dot"></text><text class="line-text">到「订单汇总」看材料/菜品汇总，一键复制清单去备菜；「菜品统计」看大家爱吃的菜。</text></view>
         </view>
     </view>
 

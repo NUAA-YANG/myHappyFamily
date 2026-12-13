@@ -33,6 +33,24 @@
             <text class="entry-arrow">›</text>
         </view>
 
+        <view class="entry-card summary" data-url="/pages/admin/orders" bindtap="goTo">
+            <view class="entry-icon">📊</view>
+            <view class="entry-body">
+                <text class="entry-title">订单汇总</text>
+                <text class="entry-desc">材料与菜品汇总，一键复制备菜清单</text>
+            </view>
+            <text class="entry-arrow">›</text>
+        </view>
+
+        <view class="entry-card stats" data-url="/pages/admin/stats" bindtap="goTo">
+            <view class="entry-icon">📈</view>
+            <view class="entry-body">
+                <text class="entry-title">菜品统计</text>
+                <text class="entry-desc">按日期统计点菜数量，看看大家爱吃啥</text>
+            </view>
+            <text class="entry-arrow">›</text>
+        </view>
+
     </view>
 
     <view class="footer-note">
