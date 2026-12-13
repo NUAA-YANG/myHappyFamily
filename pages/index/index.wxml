@@ -24,15 +24,6 @@
             <text class="entry-arrow">›</text>
         </view>
 
-        <view class="entry-card admin" data-role="admin" bindtap="goTo">
-            <view class="entry-icon">📋</view>
-            <view class="entry-body">
-                <text class="entry-title">管理后台</text>
-                <text class="entry-desc">管理类别、菜品，查看并处理订单</text>
-            </view>
-            <text class="entry-arrow">›</text>
-        </view>
-
         <view class="entry-card summary" data-url="/pages/admin/orders" bindtap="goTo">
             <view class="entry-icon">📊</view>
             <view class="entry-body">
@@ -47,6 +38,15 @@
             <view class="entry-body">
                 <text class="entry-title">菜品统计</text>
                 <text class="entry-desc">按日期统计点菜数量，看看大家爱吃啥</text>
+            </view>
+            <text class="entry-arrow">›</text>
+        </view>
+
+        <view class="entry-card admin" data-role="admin" bindtap="goTo">
+            <view class="entry-icon">📋</view>
+            <view class="entry-body">
+                <text class="entry-title">管理后台</text>
+                <text class="entry-desc">管理类别、菜品，查看并处理订单</text>
             </view>
             <text class="entry-arrow">›</text>
         </view>

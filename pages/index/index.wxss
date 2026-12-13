@@ -1,7 +1,7 @@
 .page {
     box-sizing: border-box;
     min-height: 100vh;
-    padding: 80rpx 32rpx 48rpx;
+    padding: 56rpx 32rpx 48rpx;
     background: linear-gradient(180deg, #fbe3d6 0%, #fdf6f0 40%);
 }
 
@@ -9,7 +9,7 @@
     display: flex;
     align-items: center;
     flex-direction: column;
-    margin-bottom: 56rpx;
+    margin-bottom: 40rpx;
 }
 
 .logo-glyph-wrap {

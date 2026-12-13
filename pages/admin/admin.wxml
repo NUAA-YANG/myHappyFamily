@@ -23,25 +23,6 @@
             <text class="menu-arrow">›</text>
         </view>
 
-        <view class="menu-card order-card" data-url="/pages/admin/orders" bindtap="goTo">
-            <view class="menu-icon order">单</view>
-            <view class="menu-body">
-                <text class="menu-title">订单汇总</text>
-                <text class="menu-desc">查看订单明细与汇总，完成菜品或整单</text>
-            </view>
-            <view wx:if="{{unreadOrders > 0}}" class="unread-badge">{{unreadOrders > 99 ? '99+' : unreadOrders}}</view>
-            <text class="menu-arrow">›</text>
-        </view>
-
-        <view class="menu-card" data-url="/pages/admin/stats" bindtap="goTo">
-            <view class="menu-icon stat">计</view>
-            <view class="menu-body">
-                <text class="menu-title">菜品统计</text>
-                <text class="menu-desc">按日期统计点菜数量，支持快捷时间范围</text>
-            </view>
-            <text class="menu-arrow">›</text>
-        </view>
-
     </view>
 
     <button class="ghost-btn home-btn" bindtap="goHome">返回首页</button>
